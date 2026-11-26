@@ -1,0 +1,255 @@
+{
+  "corrida": 7,
+  "modelo": "claude-sonnet-5-5 (chat)",
+  "origen": "interfaz de chat (no API)",
+  "archivo": "corrida_07.json",
+  "segundos": null,
+  "tokens_entrada": null,
+  "tokens_salida": null,
+  "devueltos": 17,
+  "validos": [
+    {
+      "activo_id": 1,
+      "activo": "srv-web-01.tecnopan.com.pa",
+      "amenaza": "Un atacante externo explota el recorrido de rutas de Apache para leer archivos fuera del directorio web y, si la configuración lo permite, ejecutar código en el servidor.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "r": 20,
+      "nivel": "Crítico",
+      "control": "PR.PS-02",
+      "control_valido": true,
+      "hallazgos": [
+        1
+      ]
+    },
+    {
+      "activo_id": 1,
+      "activo": "srv-web-01.tecnopan.com.pa",
+      "amenaza": "Un atacante suplanta el sitio corporativo o intercepta el tráfico aprovechando que los usuarios se habitúan a aceptar las advertencias del certificado vencido.",
+      "probabilidad": 2,
+      "impacto": 3,
+      "r": 6,
+      "nivel": "Medio",
+      "control": "PR.DS-02",
+      "control_valido": true,
+      "hallazgos": [
+        2
+      ]
+    },
+    {
+      "activo_id": 2,
+      "activo": "srv-bd-01",
+      "amenaza": "Un atacante o equipo comprometido dentro de la red interna se conecta directamente a MySQL para intentar acceder a los datos de clientes.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "r": 15,
+      "nivel": "Alto",
+      "control": "PR.IR-01",
+      "control_valido": true,
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "activo": "srv-bd-01",
+      "amenaza": "Un atacante con acceso a la red interna intercepta el tráfico sin cifrar hacia MySQL y obtiene o altera datos de clientes.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "r": 12,
+      "nivel": "Alto",
+      "control": "PR.DS-02",
+      "control_valido": true,
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "activo": "srv-bd-01",
+      "amenaza": "Un atacante adivina o descifra la contraseña de la cuenta root y toma el control total de la base de datos.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "r": 15,
+      "nivel": "Alto",
+      "control": "PR.AA-01",
+      "control_valido": true,
+      "hallazgos": [
+        3,
+        4
+      ]
+    },
+    {
+      "activo_id": 3,
+      "activo": "app-facturacion",
+      "amenaza": "Un atacante usa fuerza bruta, relleno de credenciales o rociado de contraseñas para tomar cuentas de la aplicación de facturación.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "r": 20,
+      "nivel": "Crítico",
+      "control": "PR.AA-03",
+      "control_valido": true,
+      "hallazgos": [
+        5
+      ]
+    },
+    {
+      "activo_id": 3,
+      "activo": "app-facturacion",
+      "amenaza": "Un atacante que obtiene la base de contraseñas recupera rápidamente las claves originales y las usa para acceder a esta u otras aplicaciones.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "r": 12,
+      "nivel": "Alto",
+      "control": "PR.DS-01",
+      "control_valido": true,
+      "hallazgos": [
+        6
+      ]
+    },
+    {
+      "activo_id": 4,
+      "activo": "pc-contabilidad-03",
+      "amenaza": "Un programa malicioso, introducido por phishing, navegación o archivos adjuntos, explota vulnerabilidades sin corregir en la estación de contabilidad.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "r": 16,
+      "nivel": "Alto",
+      "control": "PR.PS-02",
+      "control_valido": true,
+      "hallazgos": [
+        7
+      ]
+    },
+    {
+      "activo_id": 4,
+      "activo": "pc-contabilidad-03",
+      "amenaza": "Un usuario engañado mediante phishing ejecuta software malicioso que aprovecha los permisos de administrador para controlar el equipo, robar credenciales o desactivar protecciones.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "r": 16,
+      "nivel": "Alto",
+      "control": "PR.AA-05",
+      "control_valido": true,
+      "hallazgos": [
+        7,
+        8
+      ]
+    },
+    {
+      "activo_id": 5,
+      "activo": "firewall-perimetral",
+      "amenaza": "Un atacante externo accede por RDP mediante fuerza bruta, credenciales robadas o una vulnerabilidad del servicio y usa el equipo para entrar en la red interna, incluso para desplegar ransomware.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "r": 25,
+      "nivel": "Crítico",
+      "control": "PR.IR-01",
+      "control_valido": true,
+      "hallazgos": [
+        9
+      ]
+    },
+    {
+      "activo_id": 6,
+      "activo": "correo-m365",
+      "amenaza": "Un atacante obtiene credenciales del personal administrativo mediante phishing o reutilización de contraseñas y toma sus cuentas de correo para robar información o cometer fraude.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "r": 20,
+      "nivel": "Crítico",
+      "control": "PR.AA-03",
+      "control_valido": true,
+      "hallazgos": [
+        10
+      ]
+    },
+    {
+      "activo_id": 7,
+      "activo": "nas-respaldos",
+      "amenaza": "Un usuario no autorizado o programa malicioso con alcance de red aprovecha el acceso anónimo para leer, alterar, cifrar o borrar los respaldos, según los permisos del recurso.",
+      "probabilidad": 4,
+      "impacto": 5,
+      "r": 20,
+      "nivel": "Crítico",
+      "control": "PR.AA-05",
+      "control_valido": true,
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "activo": "nas-respaldos",
+      "amenaza": "Un tercero que copia los respaldos o sustrae el almacenamiento obtiene directamente la información que contienen.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "r": 15,
+      "nivel": "Alto",
+      "control": "PR.DS-11",
+      "control_valido": true,
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "activo": "nas-respaldos",
+      "amenaza": "Una falla, un borrado o un ataque de ransomware deja a la empresa sin capacidad de recuperar sus datos porque los respaldos no sirven o la restauración falla.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "r": 15,
+      "nivel": "Alto",
+      "control": "PR.DS-11",
+      "control_valido": true,
+      "hallazgos": [
+        11,
+        12
+      ]
+    },
+    {
+      "activo_id": 8,
+      "activo": "vpn-acceso-remoto",
+      "amenaza": "Un atacante externo explota la vulnerabilidad del concentrador VPN para ejecutar código sin autenticarse y entrar en la red interna.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "r": 25,
+      "nivel": "Crítico",
+      "control": "PR.PS-02",
+      "control_valido": true,
+      "hallazgos": [
+        13
+      ]
+    },
+    {
+      "activo_id": 9,
+      "activo": "srv-archivos-01",
+      "amenaza": "Un atacante o programa malicioso dentro de la red aprovecha las debilidades de SMBv1 para comprometer el servidor de archivos y propagarse o cifrar la información compartida.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "r": 15,
+      "nivel": "Alto",
+      "control": "PR.PS-01",
+      "control_valido": true,
+      "hallazgos": [
+        14
+      ]
+    },
+    {
+      "activo_id": 10,
+      "activo": "app-inventario",
+      "amenaza": "Un usuario interno o una cuenta comprometida altera o borra registros de inventario sin que sea posible atribuir la acción ni investigarla adecuadamente.",
+      "probabilidad": 3,
+      "impacto": 3,
+      "r": 9,
+      "nivel": "Medio",
+      "control": "PR.PS-04",
+      "control_valido": true,
+      "hallazgos": [
+        15
+      ]
+    }
+  ],
+  "invalidos": [],
+  "controles_inventados": []
+}

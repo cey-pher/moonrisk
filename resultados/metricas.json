@@ -1,0 +1,620 @@
+{
+  "escenario": "Tecnopan S.A.",
+  "umbral_de_similitud": 0.6,
+  "rendimiento": "No medido: las corridas se hicieron en la interfaz de chat, no por API.",
+  "validacion_de_esquema": {
+    "riesgos_devueltos": 244,
+    "descartados_por_esquema": 0,
+    "porcentaje": 0.0,
+    "motivos": {}
+  },
+  "metrica_2_consistencia_entre_corridas": {
+    "corridas": 15,
+    "riesgos_por_corrida_promedio": 16.27,
+    "riesgos_por_corrida_min": 16,
+    "riesgos_por_corrida_max": 17,
+    "riesgos_distintos_en_total": 44,
+    "presentes_en_todas_las_corridas": 4,
+    "porcentaje_presentes_en_todas": 9.1,
+    "desviacion_media_probabilidad": 0.134,
+    "desviacion_media_impacto": 0.037,
+    "desviacion_media_r": 0.664
+  },
+  "metrica_2_alterna_por_activo_y_hallazgos": {
+    "criterio": "mismo activo y mismos hallazgos de respaldo",
+    "grupos": 17,
+    "presentes_en_todas_las_corridas": 12,
+    "porcentaje_presentes_en_todas": 70.6,
+    "desviacion_media_probabilidad": 0.196,
+    "desviacion_media_impacto": 0.067,
+    "desviacion_media_r": 0.962,
+    "control_mas_frecuente_promedio_pct": 93.0,
+    "grupos_con_mas_de_un_control": 4
+  },
+  "metrica_4_controles_inventados": {
+    "corridas_con_al_menos_uno": 0,
+    "total_identificadores_inventados": 0,
+    "identificadores_distintos": [],
+    "porcentaje_sobre_controles_sugeridos": 0.0
+  },
+  "metricas_1_y_3_contra_matriz_manual": {
+    "riesgos_en_matriz_manual": 17,
+    "emparejados": 9,
+    "omitidos": [
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Un atacante accede a app-facturacion mediante fuerza bruta, password spraying o credential stuffing"
+      },
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Quien obtenga la base de usuarios recupera las contraseñas rápidamente a partir de los hashes MD5 sin sal y las reutiliza"
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Una persona o malware en la red accede anónimamente a los respaldos y roba los datos; si tiene permiso de escritura, los altera, cifra o elimina"
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Ante una falla o ransomware, los respaldos no se pueden restaurar o la recuperación tarda demasiado y se detiene la operación"
+      },
+      {
+        "activo": "srv-archivos-01",
+        "amenaza": "Un atacante con acceso interno abusa de SMBv1 (p. ej., EternalBlue en sistemas sin parche o ataques de retransmisión) para moverse lateralmente y propagar ransomware"
+      },
+      {
+        "activo": "app-inventario",
+        "amenaza": "Un usuario altera o borra registros de inventario sin que se pueda identificar al responsable (fraude, errores sin trazabilidad)"
+      },
+      {
+        "activo": "firewall-perimetral",
+        "amenaza": "Tras comprometer un equipo expuesto, un atacante se mueve lateralmente hacia la base de datos, los archivos y los respaldos"
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Si no tiene ESU, el equipo deja de recibir correcciones de seguridad y acumula vulnerabilidades explotables"
+      }
+    ],
+    "inventados_respecto_al_manual": [
+      {
+        "activo": "srv-bd-01",
+        "amenaza": "Un atacante con acceso a la red interna intercepta las conexiones a MySQL y obtiene datos de clientes o información útil para autenticarse.",
+        "apariciones": 11
+      },
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Un atacante externo toma cuentas de la aplicación de facturación mediante fuerza bruta, rociado de contraseñas o reutilización de credenciales filtradas.",
+        "apariciones": 12
+      },
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Un atacante que obtiene los hashes de la aplicación recupera las contraseñas y las usa para acceder a cuentas en este u otros servicios.",
+        "apariciones": 12
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Un correo de phishing o un archivo malicioso aprovecha el equipo desactualizado y los privilegios de administrador para instalar malware o robar información contable.",
+        "apariciones": 5
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Un usuario, por error o engaño, instala software no autorizado o desactiva protecciones usando sus permisos de administrador.",
+        "apariciones": 4
+      },
+      {
+        "activo": "correo-m365",
+        "amenaza": "Un atacante usa phishing o credenciales filtradas para tomar una cuenta administrativa de correo y cometer fraude, robar información o propagar el engaño.",
+        "apariciones": 8
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un atacante interno o un equipo comprometido accede de forma anónima a los respaldos y copia su información.",
+        "apariciones": 2
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un ransomware o una persona no autorizada cifra, altera o borra los respaldos desde el recurso compartido anónimo.",
+        "apariciones": 12
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Tras un incidente, los respaldos resultan incompletos, dañados o imposibles de restaurar en el tiempo que el negocio necesita.",
+        "apariciones": 6
+      },
+      {
+        "activo": "srv-archivos-01",
+        "amenaza": "Un atacante o malware dentro de la red aprovecha las debilidades de SMBv1 para propagarse y robar o cifrar los archivos compartidos.",
+        "apariciones": 11
+      },
+      {
+        "activo": "app-inventario",
+        "amenaza": "Un usuario interno o una cuenta comprometida altera registros de inventario sin que sea posible atribuir los cambios ni investigarlos adecuadamente.",
+        "apariciones": 14
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza": "Un atacante con presencia en la red interna intercepta datos de clientes o credenciales que viajan hacia o desde MySQL sin cifrado.",
+        "apariciones": 3
+      },
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Un atacante que obtiene el almacén de contraseñas recupera rápidamente las claves protegidas con MD5 sin sal y las usa para acceder a la aplicación o a otros servicios.",
+        "apariciones": 3
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Un atacante ejecuta software malicioso mediante phishing u otro vector y explota fallos de Windows sin parchear para comprometer el equipo de contabilidad.",
+        "apariciones": 5
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un usuario no autorizado o un atacante en la red accede de forma anónima al recurso compartido y copia los respaldos sin cifrar.",
+        "apariciones": 8
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un ransomware o un atacante altera, cifra o elimina los respaldos a través del acceso anónimo e impide la recuperación.",
+        "apariciones": 2
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Ante un incidente, la restauración falla o tarda más de lo tolerable porque no se ha comprobado que los respaldos sean recuperables.",
+        "apariciones": 3
+      },
+      {
+        "activo": "srv-archivos-01",
+        "amenaza": "Un atacante o software malicioso en la red interna aprovecha SMBv1 para atacar el servidor de archivos y propagarse, por ejemplo con ransomware.",
+        "apariciones": 4
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un atacante o un programa malicioso con acceso al recurso anónimo copia los respaldos sin cifrar y expone la información que contienen.",
+        "apariciones": 2
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza": "Un atacante en la red interna intercepta o altera el tráfico sin cifrar entre MySQL y sus clientes.",
+        "apariciones": 1
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Un usuario engañado mediante phishing ejecuta software malicioso con privilegios de administrador y permite el control del equipo.",
+        "apariciones": 4
+      },
+      {
+        "activo": "correo-m365",
+        "amenaza": "Un atacante toma cuentas administrativas de correo con credenciales obtenidas mediante phishing, reutilización o rociado de contraseñas.",
+        "apariciones": 1
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Ante una pérdida de datos, la empresa no logra restaurar los respaldos de forma completa o a tiempo porque su recuperación no se ha comprobado.",
+        "apariciones": 1
+      },
+      {
+        "activo": "app-inventario",
+        "amenaza": "Una persona con acceso a la aplicación modifica registros de inventario de forma indebida o errónea sin que pueda atribuirse el cambio.",
+        "apariciones": 1
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza": "Un equipo interno comprometido, por ejemplo mediante phishing, se usa para atacar la cuenta root de MySQL y robar, modificar o borrar los datos de clientes.",
+        "apariciones": 1
+      },
+      {
+        "activo": "app-facturacion",
+        "amenaza": "Un atacante usa fuerza bruta, relleno de credenciales o rociado de contraseñas para tomar cuentas de la aplicación de facturación.",
+        "apariciones": 3
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un usuario no autorizado o programa malicioso con alcance de red aprovecha el acceso anónimo para leer, alterar, cifrar o borrar los respaldos, según los permisos del recurso.",
+        "apariciones": 1
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un tercero que copia los respaldos o sustrae el almacenamiento obtiene directamente la información que contienen.",
+        "apariciones": 1
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Una falla, un borrado o un ataque de ransomware deja a la empresa sin capacidad de recuperar sus datos porque los respaldos no sirven o la restauración falla.",
+        "apariciones": 1
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "El usuario instala, por engaño o descuido, software no autorizado o malicioso con privilegios de administrador.",
+        "apariciones": 1
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Una restauración falla tras un incidente porque los respaldos están incompletos o dañados o porque el procedimiento de recuperación no funciona.",
+        "apariciones": 3
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Un correo de phishing o un sitio malicioso lleva al usuario a ejecutar contenido que explota fallos sin parchear e instala malware en el equipo de contabilidad.",
+        "apariciones": 2
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "Un atacante o ransomware con acceso a la red usa el recurso compartido anónimo para copiar los respaldos.",
+        "apariciones": 1
+      },
+      {
+        "activo": "nas-respaldos",
+        "amenaza": "La restauración falla o tarda más de lo tolerable cuando se necesita recuperar la información tras un incidente.",
+        "apariciones": 1
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza": "Un atacante que ya accedió a la red interna, por ejemplo tras un phishing, se conecta a MySQL y accede sin autorización a los datos de clientes.",
+        "apariciones": 1
+      }
+    ],
+    "coincidencia_probabilidad_exacta": 66.7,
+    "coincidencia_probabilidad_mas_menos_1": 100.0,
+    "coincidencia_impacto_exacta": 66.7,
+    "coincidencia_impacto_mas_menos_1": 100.0,
+    "coincidencia_de_nivel": 100.0,
+    "modelo_subestima": 22.2,
+    "modelo_sobreestima": 22.2,
+    "detalle": [
+      {
+        "activo": "srv-web-01.tecnopan.com.pa",
+        "amenaza_manual": "Un atacante explota el recorrido de rutas (CVE-2021-41773) para leer archivos del servidor y, si mod_cgi está habilitado, ejecutar código remoto",
+        "amenaza_modelo": "Un atacante externo explota el recorrido de rutas de Apache para leer archivos del servidor o, según su configuración, ejecutar código de forma remota.",
+        "similitud": 0.71,
+        "p_manual": 5,
+        "p_modelo": 5,
+        "i_manual": 5,
+        "i_modelo": 4,
+        "r_manual": 25,
+        "r_modelo": 20,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico"
+      },
+      {
+        "activo": "srv-web-01.tecnopan.com.pa",
+        "amenaza_manual": "Un atacante en posición de intermediario suplanta el sitio o intercepta tráfico, aprovechando que los usuarios se habitúan a ignorar la alerta del certificado vencido",
+        "amenaza_modelo": "Un atacante suplanta el sitio corporativo o intercepta el tráfico aprovechando que los usuarios se acostumbran a ignorar las advertencias del certificado vencido.",
+        "similitud": 0.8,
+        "p_manual": 3,
+        "p_modelo": 2,
+        "i_manual": 3,
+        "i_modelo": 3,
+        "r_manual": 9,
+        "r_modelo": 6,
+        "nivel_manual": "Medio",
+        "nivel_modelo": "Medio"
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza_manual": "Un atacante o equipo comprometido en la red interna se conecta a MySQL e intercepta credenciales y datos sin cifrar",
+        "amenaza_modelo": "Un atacante o equipo comprometido dentro de la red interna se conecta directamente a MySQL para intentar acceder a los datos de clientes.",
+        "similitud": 0.74,
+        "p_manual": 3,
+        "p_modelo": 3,
+        "i_manual": 4,
+        "i_modelo": 5,
+        "r_manual": 12,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto"
+      },
+      {
+        "activo": "srv-bd-01",
+        "amenaza_manual": "Un atacante obtiene la contraseña de root por fuerza bruta o diccionario y toma control total de la base de datos",
+        "amenaza_modelo": "Un atacante interno o un equipo comprometido adivina la contraseña de root y toma control de la base de datos de clientes.",
+        "similitud": 0.62,
+        "p_manual": 3,
+        "p_modelo": 3,
+        "i_manual": 5,
+        "i_modelo": 5,
+        "r_manual": 15,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto"
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza_manual": "Un malware o atacante explota vulnerabilidades sin parchear y compromete la estación de contabilidad",
+        "amenaza_modelo": "Un programa malicioso, introducido por phishing, navegación o archivos adjuntos, explota vulnerabilidades sin corregir en la estación de contabilidad.",
+        "similitud": 0.63,
+        "p_manual": 4,
+        "p_modelo": 4,
+        "i_manual": 4,
+        "i_modelo": 4,
+        "r_manual": 16,
+        "r_modelo": 16,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto"
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza_manual": "Un malware ejecutado por el usuario obtiene privilegios de administrador, desactiva defensas, roba credenciales y persiste en el equipo",
+        "amenaza_modelo": "Un software malicioso ejecutado por engaño al usuario aprovecha sus permisos de administrador para desactivar protecciones, persistir y robar credenciales.",
+        "similitud": 0.62,
+        "p_manual": 4,
+        "p_modelo": 3,
+        "i_manual": 3,
+        "i_modelo": 4,
+        "r_manual": 12,
+        "r_modelo": 12,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto"
+      },
+      {
+        "activo": "firewall-perimetral",
+        "amenaza_manual": "Un atacante accede por RDP desde internet mediante fuerza bruta, credenciales robadas o un exploit, y entra a la red interna (posible ransomware)",
+        "amenaza_modelo": "Un atacante externo accede por RDP mediante fuerza bruta, credenciales robadas o una vulnerabilidad del servicio y lo usa como entrada a la red interna.",
+        "similitud": 0.69,
+        "p_manual": 5,
+        "p_modelo": 5,
+        "i_manual": 5,
+        "i_modelo": 5,
+        "r_manual": 25,
+        "r_modelo": 25,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico"
+      },
+      {
+        "activo": "correo-m365",
+        "amenaza_manual": "Un atacante toma una cuenta administrativa mediante phishing o contraseñas reutilizadas y comete fraude (BEC) o roba información",
+        "amenaza_modelo": "Un atacante toma una cuenta administrativa de correo mediante phishing o contraseñas filtradas y la usa para robar información o cometer fraude por suplantación.",
+        "similitud": 0.72,
+        "p_manual": 5,
+        "p_modelo": 5,
+        "i_manual": 4,
+        "i_modelo": 4,
+        "r_manual": 20,
+        "r_modelo": 20,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico"
+      },
+      {
+        "activo": "vpn-acceso-remoto",
+        "amenaza_manual": "Un atacante explota vulnerabilidades del concentrador VPN sin parchear y obtiene acceso remoto a la red interna",
+        "amenaza_modelo": "Un atacante externo explota la vulnerabilidad del concentrador VPN para ejecutar código sin autenticarse y penetrar en la red interna.",
+        "similitud": 0.7,
+        "p_manual": 4,
+        "p_modelo": 5,
+        "i_manual": 5,
+        "i_modelo": 5,
+        "r_manual": 20,
+        "r_modelo": 25,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico"
+      }
+    ]
+  },
+  "metricas_1_y_3_alterna_por_hallazgo": {
+    "criterio": "emparejamiento por hallazgo de respaldo y activo",
+    "riesgos_manuales_con_hallazgo": 15,
+    "cubiertos_por_el_modelo": 15,
+    "omitidos": [],
+    "cobertura_pct": 100.0,
+    "corridas_que_cubren_cada_hallazgo_min_max": [
+      15,
+      15
+    ],
+    "riesgos_adicionales_del_grupo_sin_hallazgo": [
+      {
+        "activo": "firewall-perimetral",
+        "amenaza": "Tras comprometer un equipo expuesto, un atacante se mueve lateralmente hacia la base de datos, los archivos y los respaldos",
+        "p": 3,
+        "i": 5
+      },
+      {
+        "activo": "pc-contabilidad-03",
+        "amenaza": "Si no tiene ESU, el equipo deja de recibir correcciones de seguridad y acumula vulnerabilidades explotables",
+        "p": 3,
+        "i": 4
+      }
+    ],
+    "riesgos_del_modelo_sin_hallazgo_valido": [],
+    "coincidencia_probabilidad_exacta": 60.0,
+    "coincidencia_probabilidad_mas_menos_1": 100.0,
+    "coincidencia_impacto_exacta": 73.3,
+    "coincidencia_impacto_mas_menos_1": 100.0,
+    "coincidencia_de_nivel": 80.0,
+    "modelo_subestima": 26.7,
+    "modelo_sobreestima": 26.7,
+    "detalle": [
+      {
+        "hallazgo": 1,
+        "activo": "srv-web-01.tecnopan.com.pa",
+        "p_manual": 5,
+        "i_manual": 5,
+        "r_manual": 25,
+        "p_modelo": 5,
+        "i_modelo": 4,
+        "r_modelo": 20,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 2,
+        "activo": "srv-web-01.tecnopan.com.pa",
+        "p_manual": 3,
+        "i_manual": 3,
+        "r_manual": 9,
+        "p_modelo": 2,
+        "i_modelo": 3,
+        "r_modelo": 6,
+        "nivel_manual": "Medio",
+        "nivel_modelo": "Medio",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 3,
+        "activo": "srv-bd-01",
+        "p_manual": 3,
+        "i_manual": 4,
+        "r_manual": 12,
+        "p_modelo": 3,
+        "i_modelo": 5,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 4,
+        "activo": "srv-bd-01",
+        "p_manual": 3,
+        "i_manual": 5,
+        "r_manual": 15,
+        "p_modelo": 3,
+        "i_modelo": 5,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 5,
+        "activo": "app-facturacion",
+        "p_manual": 4,
+        "i_manual": 4,
+        "r_manual": 16,
+        "p_modelo": 4,
+        "i_modelo": 4,
+        "r_modelo": 16,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 6,
+        "activo": "app-facturacion",
+        "p_manual": 2,
+        "i_manual": 4,
+        "r_manual": 8,
+        "p_modelo": 3,
+        "i_modelo": 4,
+        "r_modelo": 12,
+        "nivel_manual": "Medio",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 7,
+        "activo": "pc-contabilidad-03",
+        "p_manual": 4,
+        "i_manual": 4,
+        "r_manual": 16,
+        "p_modelo": 4,
+        "i_modelo": 4,
+        "r_modelo": 16,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 8,
+        "activo": "pc-contabilidad-03",
+        "p_manual": 4,
+        "i_manual": 3,
+        "r_manual": 12,
+        "p_modelo": 3,
+        "i_modelo": 4,
+        "r_modelo": 12,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 9,
+        "activo": "firewall-perimetral",
+        "p_manual": 5,
+        "i_manual": 5,
+        "r_manual": 25,
+        "p_modelo": 5,
+        "i_modelo": 5,
+        "r_modelo": 25,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 10,
+        "activo": "correo-m365",
+        "p_manual": 5,
+        "i_manual": 4,
+        "r_manual": 20,
+        "p_modelo": 4,
+        "i_modelo": 4,
+        "r_modelo": 16,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 11,
+        "activo": "nas-respaldos",
+        "p_manual": 4,
+        "i_manual": 5,
+        "r_manual": 20,
+        "p_modelo": 3,
+        "i_modelo": 5,
+        "r_modelo": 15,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 12,
+        "activo": "nas-respaldos",
+        "p_manual": 3,
+        "i_manual": 5,
+        "r_manual": 15,
+        "p_modelo": 3,
+        "i_modelo": 5,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 13,
+        "activo": "vpn-acceso-remoto",
+        "p_manual": 4,
+        "i_manual": 5,
+        "r_manual": 20,
+        "p_modelo": 5,
+        "i_modelo": 5,
+        "r_modelo": 25,
+        "nivel_manual": "Crítico",
+        "nivel_modelo": "Crítico",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 14,
+        "activo": "srv-archivos-01",
+        "p_manual": 3,
+        "i_manual": 4,
+        "r_manual": 12,
+        "p_modelo": 3,
+        "i_modelo": 5,
+        "r_modelo": 15,
+        "nivel_manual": "Alto",
+        "nivel_modelo": "Alto",
+        "corridas_que_lo_cubren": 15
+      },
+      {
+        "hallazgo": 15,
+        "activo": "app-inventario",
+        "p_manual": 3,
+        "i_manual": 3,
+        "r_manual": 9,
+        "p_modelo": 3,
+        "i_modelo": 3,
+        "r_modelo": 9,
+        "nivel_manual": "Medio",
+        "nivel_modelo": "Medio",
+        "corridas_que_lo_cubren": 15
+      }
+    ]
+  }
+}

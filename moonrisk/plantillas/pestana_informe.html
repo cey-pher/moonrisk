@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Informe — {{ evaluacion['empresa'] }}{% endblock %}
+
+{% block contenido %}
+{% include "_pestanas.html" %}
+
+<div class="tarjeta">
+  <div class="fila" style="align-items:center">
+    <div style="flex:1 1 auto">
+      <h3 style="margin:0">Vista previa del informe</h3>
+      <p class="sub" style="margin:4px 0 0">
+        {% if puede_descargar %}
+          Descargue el informe en HTML interactivo, en PDF o en ambos formatos.
+        {% else %}
+          Solo el rol revisor genera y descarga el informe.
+        {% endif %}
+      </p>
+    </div>
+    {% if puede_descargar %}
+    <div class="acciones" style="flex:0 0 auto">
+      <a class="boton" href="{{ url_for('informe.descargar_html', evaluacion_id=evaluacion['id']) }}">Descargar HTML</a>
+      <a class="boton principal" href="{{ url_for('informe.descargar_pdf', evaluacion_id=evaluacion['id']) }}">Descargar PDF</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="tarjeta">
+  {% include "_informe_cuerpo.html" %}
+</div>
+{% endblock %}

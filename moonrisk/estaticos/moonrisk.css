@@ -1,0 +1,190 @@
+/* Moonrisk — hoja de estilo única. Retícula de paneles con líneas finas,
+   botones mono en mayúsculas con barrido amarillo, semitono en el acceso.
+   Aplicación solo para escritorio (alcance, sección 1.5). */
+
+:root {
+  color-scheme: light dark;
+  --fondo: #ffffff; --panel: #edf1f9; --texto: #0b1020; --texto-2: #4a5575; --borde: #c9d0e2;
+  --acento: #2f55d4; --peligro: #a8301a;
+  --tinta: #0b1020; --noche: #14236b; --cielo: #bcd0f7; --luna: #f7e9a0;
+  --r-B: #8fd4a4; --r-M: #f7e9a0; --r-A: #f2a65a; --r-C: #c93a22;
+  --fuente: "Geist", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --barra: 56px; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b1020; --panel: #131b36; --texto: #eaf0ff; --texto-2: #a5b0cf; --borde: #283256;
+    --acento: #8fa8ff; --peligro: #ff9d8a;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--fuente);
+       font-size: 15px; line-height: 1.45; caret-color: var(--acento); }
+::selection { background: var(--luna); color: var(--tinta); }
+a { color: var(--acento); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+[hidden] { display: none !important; }
+code { font-family: var(--mono); font-size: .88em; }
+
+/* --- Barra superior --- */
+.barra { display: flex; align-items: stretch; height: var(--barra); border-bottom: 1px solid var(--borde); }
+.marca { display: flex; align-items: center; gap: 0; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.marca .logo { width: var(--barra); height: var(--barra); background: var(--tinta); color: #fff;
+               display: grid; place-items: center; margin-right: 16px; }
+.marca .logo svg { width: 30px; height: 30px; fill: currentColor; }
+.marca span.sub-marca { color: var(--texto-2); font-weight: 400; font-size: 12px; margin-left: 10px; }
+.barra .derecha { margin-left: auto; display: flex; align-items: center; gap: 14px;
+                  padding: 0 12px 0 16px; border-left: 1px solid var(--borde);
+                  font-size: 13px; color: var(--texto-2); }
+.barra .derecha > span:first-child { color: var(--texto); font-weight: 600; }
+.rol { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+       padding: 2px 8px; background: var(--cielo); color: var(--tinta); }
+
+/* --- Estructura --- */
+.contenido { max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; }
+h1 { font-size: 2rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; margin: 0 0 6px; }
+h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; margin: 28px 0 10px; }
+h3 { font-family: var(--mono); font-size: 12px; margin: 22px 0 8px; text-transform: uppercase;
+     letter-spacing: .06em; color: var(--texto-2); font-weight: 500; }
+.sub { color: var(--texto-2); margin: 0 0 18px; font-size: 13px; }
+
+.tarjeta { background: var(--fondo); border: 1px solid var(--borde); padding: 18px; margin-bottom: 18px; }
+
+/* --- Pestañas --- */
+.pestanas { display: flex; border-bottom: 1px solid var(--borde); margin: 16px 0 22px; }
+.pestanas a { display: flex; align-items: center; padding: 12px 18px; text-decoration: none; color: var(--texto-2);
+              border-right: 1px solid var(--borde); font-size: 14px;
+              background-image: linear-gradient(var(--cielo), var(--cielo)); background-repeat: no-repeat;
+              background-position: left center; background-size: 0 100%;
+              transition: background-size 450ms var(--ease), color 450ms; }
+.pestanas a:first-child { border-left: 1px solid var(--borde); }
+.pestanas a:hover { background-size: 100% 100%; color: var(--tinta); }
+.pestanas a.activa { color: var(--texto); font-weight: 600; box-shadow: inset 0 -3px 0 var(--texto); }
+
+/* --- Tablas --- */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--texto-2); text-transform: uppercase;
+     letter-spacing: .06em; background: var(--panel); }
+tbody tr:hover { background: var(--panel); }
+td.centro, th.centro { text-align: center; }
+.vacio { color: var(--texto-2); padding: 24px; text-align: center; }
+
+/* --- Formularios --- */
+label { display: block; font-size: 13px; color: var(--texto-2); margin-bottom: 6px; }
+input[type=text], input[type=password], input[type=number], input[type=file], select, textarea {
+  width: 100%; height: 40px; padding: 0 12px; font: inherit; font-size: 14px; color: var(--texto);
+  background: var(--fondo); border: 1px solid var(--borde); border-radius: 0; }
+textarea { height: auto; padding: 8px 12px; }
+input:hover, select:hover, textarea:hover { border-color: var(--texto-2); }
+.fila { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.fila > div { flex: 1 1 160px; }
+.fila > div.angosto { flex: 0 0 90px; }
+
+button, .boton {
+  --relleno: var(--luna);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; padding: 0 14px;
+  border: 1px solid var(--texto); border-radius: 0; cursor: pointer; text-decoration: none; color: var(--texto);
+  background-color: var(--fondo);
+  background-image: linear-gradient(var(--relleno), var(--relleno)); background-repeat: no-repeat;
+  background-position: left center; background-size: 2px 100%;
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  white-space: nowrap; transition: background-size 450ms var(--ease), color 450ms; }
+button:hover:not(:disabled), .boton:hover { background-size: 100% 100%; color: var(--tinta); }
+button.principal, .boton.principal { background-color: var(--texto); color: var(--fondo); }
+button.principal:hover:not(:disabled), .boton.principal:hover { color: var(--tinta); }
+button.chico { min-height: 30px; padding: 0 10px; font-size: 11px; }
+button:disabled { cursor: not-allowed; color: var(--texto-2); background-color: var(--panel); border-color: var(--borde); background-size: 0 100%; }
+.acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* --- Mensajes --- */
+.aviso { padding: 10px 14px; margin: 14px 0; font-size: 13px; border: 1px solid var(--borde); border-left-width: 4px; }
+.aviso.ok { border-left-color: var(--r-B); background: var(--panel); }
+.aviso.error { border-left-color: var(--r-C); background: var(--panel); color: var(--peligro); }
+.nota { background: var(--luna); color: var(--tinta); padding: 10px 14px; font-size: 12.5px; }
+
+/* --- Niveles de riesgo --- */
+.nivel { display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12.5px; font-weight: 600;
+         white-space: nowrap; color: var(--tinta); }
+.nivel.Bajo { background: var(--r-B); }
+.nivel.Medio { background: var(--r-M); }
+.nivel.Alto { background: var(--r-A); }
+.nivel.Critico { background: var(--r-C); color: #fff; }
+
+.estado { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-2); }
+.estado.aprobado { color: var(--texto); font-weight: 600; }
+.estado.rechazado { color: var(--peligro); font-weight: 600; }
+.estado.descartado { color: var(--texto-2); text-decoration: line-through; }
+
+.etiqueta { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em;
+            padding: 1px 6px; border: 1px solid var(--borde); color: var(--texto-2); background: var(--panel); }
+
+/* --- Matriz 5x5 --- */
+.matriz { border-collapse: collapse; width: auto; }
+.matriz td, .matriz th { border: 1px solid var(--fondo); width: 62px; height: 48px; text-align: center;
+                         vertical-align: middle; padding: 0; }
+.matriz th { background: none; font-size: 12px; font-family: var(--mono); }
+.matriz td.celda { font-weight: 600; font-size: 14px; color: var(--tinta); }
+.matriz td.celda.Bajo { background: var(--r-B); }
+.matriz td.celda.Medio { background: var(--r-M); }
+.matriz td.celda.Alto { background: var(--r-A); }
+.matriz td.celda.Critico { background: var(--r-C); color: #fff; }
+.matriz td.celda .r { display: block; font-size: 10px; font-weight: 400; opacity: .75; }
+.matriz .eje { font-family: var(--mono); font-size: 10.5px; color: var(--texto-2); text-transform: uppercase;
+               letter-spacing: .06em; border: none; background: none; }
+.leyenda { display: flex; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--texto-2); }
+.leyenda span i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+
+/* --- Control NIST --- */
+.control { font-size: 12.5px; }
+.control b { font-family: var(--mono); font-size: 12px; }
+.control .titulo { color: var(--texto-2); display: block; }
+.control .rechazado { color: var(--peligro); }
+.resultados-control { border: 1px solid var(--borde); margin-top: 4px; max-height: 190px; overflow-y: auto; background: var(--fondo); }
+.resultados-control div { padding: 7px 12px; cursor: pointer; font-size: 12.5px; border-bottom: 1px solid var(--borde); }
+.resultados-control div:last-child { border-bottom: none; }
+.resultados-control div:hover { background: var(--cielo); color: var(--tinta); }
+.resultados-control code { font-weight: 600; }
+
+/* --- Resumen --- */
+.cifras { display: flex; border: 1px solid var(--borde); margin-bottom: 6px; }
+.cifra { padding: 12px 20px; background: var(--fondo); min-width: 110px; border-right: 1px solid var(--borde); }
+.cifra:last-child { border-right: 0; }
+.cifra b { display: block; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.cifra span { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-2); }
+
+details > summary { cursor: pointer; font-size: 13px; color: var(--texto-2); padding: 6px 0; }
+details > summary:hover { color: var(--texto); }
+
+/* --- Acceso --- */
+.entrar-pagina { display: grid; min-height: 100vh; grid-template-columns: 1fr 1fr;
+                 grid-template-rows: var(--barra) minmax(380px, 1fr) auto; }
+.entrar-pagina > * { min-width: 0; border-right: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.entrar-pagina > :nth-child(2n) { border-right: 0; }
+.celda-sup { display: flex; align-items: center; font-size: 13px; color: var(--texto-2); }
+.celda-sup.der { justify-content: flex-end; padding: 0 20px; font-family: var(--mono); font-size: 11px;
+                 text-transform: uppercase; letter-spacing: .06em; }
+.celda-sup .logo { width: var(--barra); height: var(--barra); background: var(--tinta); color: #fff;
+                   display: grid; place-items: center; margin-right: 16px; }
+.celda-sup .logo svg { width: 30px; height: 30px; fill: currentColor; }
+.heroe { display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 24px 20px; }
+.heroe h1 { font-size: clamp(3.25rem, 9.5vw, 6rem); font-weight: 600; letter-spacing: -.04em; line-height: .9; margin: 0; }
+.heroe p { max-width: 34ch; font-size: 1.0625rem; color: var(--texto-2); margin: 0; }
+.luna { position: relative; background: var(--noche); overflow: hidden; }
+.luna canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.entrar-form { padding: 24px 20px 28px; border-bottom: 0 !important; background: var(--fondo); }
+.entrar-form form { display: grid; gap: 16px; max-width: 420px; }
+.entrar-form h2 { margin: 0; font-size: 1.4rem; }
+.entrar-form .campo label { margin-bottom: 6px; }
+.entrar-form input { height: 44px; }
+.entrar-form .aviso { margin: 0; }
+.entrar-form .nota-pie { font-size: 13px; color: var(--texto-2); margin: 0; }
+.entrar-panel { background: var(--luna); color: var(--tinta); display: flex; flex-direction: column;
+                justify-content: space-between; gap: 28px; padding: 24px 20px; border-bottom: 0 !important; }
+.entrar-panel p:first-child { font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 500; letter-spacing: -.02em;
+                              line-height: 1.15; max-width: 22ch; margin: 0; }
+.entrar-panel p:last-child { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+
+.pie { border-top: 1px solid var(--borde); padding: 14px 20px; font-family: var(--mono); font-size: 11px; color: var(--texto-2); }

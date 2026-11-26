@@ -1,0 +1,11 @@
+nombre,tipo,descripcion
+srv-web-01.tecnopan.com.pa,servidor,Servidor web público con el sitio corporativo
+srv-bd-01,base_datos,Base de datos MySQL con datos de clientes
+app-facturacion,aplicacion,Aplicación web de facturación accesible desde internet
+pc-contabilidad-03,estacion_trabajo,Estación de trabajo del área de contabilidad
+firewall-perimetral,red,Firewall perimetral de la oficina principal
+correo-m365,servicio_nube,Correo corporativo en Microsoft 365
+nas-respaldos,servidor,Almacenamiento en red con los respaldos diarios
+vpn-acceso-remoto,red,Concentrador VPN para el personal en teletrabajo
+srv-archivos-01,servidor,Servidor de archivos compartidos del personal
+app-inventario,aplicacion,Aplicación interna de inventario

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Anonimización — {{ evaluacion['empresa'] }}{% endblock %}
+
+{% block contenido %}
+{% include "_pestanas.html" %}
+
+<div class="tarjeta">
+  <h3 style="margin-top:0">Qué sale hacia la API externa</h3>
+  <p>
+    Antes de enviar los datos al modelo de lenguaje, el sistema sustituye por identificadores
+    genéricos las direcciones IP, los nombres de host, las direcciones de correo, las URL y el
+    nombre de la empresa. La correspondencia se guarda en esta evaluación y nunca se envía:
+    permite restituir los valores originales en los resultados.
+  </p>
+  <p>
+    De cada activo salen su nombre sustituido, su tipo y su descripción; de cada hallazgo, su
+    descripción sustituida y su referencia. La fuente del hallazgo y la herramienta no se envían.
+  </p>
+</div>
+
+<h2>Equivalencias ({{ equivalencias|length }})</h2>
+<div class="tarjeta" style="padding:0; overflow:hidden">
+  <table>
+    <thead><tr><th>Tipo</th><th>Valor original</th><th>Identificador sustituto</th></tr></thead>
+    <tbody>
+      {% for e in equivalencias %}
+      <tr>
+        <td><span class="etiqueta">{{ e['tipo'] }}</span></td>
+        <td>{{ e['valor_original'] }}</td>
+        <td><code>{{ e['sustituto'] }}</code></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3" class="vacio">
+        Todavía no hay equivalencias. Se crean al generar la matriz por primera vez.
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="nota">
+  Ley 81 de 2019 sobre protección de datos personales: la evaluación se hace sobre un escenario
+  ficticio y un laboratorio propio, y los datos que salen del sistema no identifican a una
+  persona natural.
+</p>
+{% endblock %}

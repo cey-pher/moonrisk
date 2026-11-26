@@ -1,0 +1,887 @@
+{
+  "fuente": "NIST Cybersecurity Framework (CSF) 2.0",
+  "referencia": "https://doi.org/10.6028/NIST.CSWP.29",
+  "version_catalogo": "1.2.1",
+  "funciones": {
+    "GV": "Govern",
+    "ID": "Identify",
+    "PR": "Protect",
+    "DE": "Detect",
+    "RS": "Respond",
+    "RC": "Recover"
+  },
+  "categorias": {
+    "GV.OC": "Organizational Context",
+    "GV.OV": "Oversight",
+    "GV.PO": "Policy",
+    "GV.RM": "Risk Management Strategy",
+    "GV.RR": "Roles, Responsibilities, and Authorities",
+    "GV.SC": "Cybersecurity Supply Chain Risk Management",
+    "ID.AM": "Asset Management",
+    "ID.IM": "Improvement",
+    "ID.RA": "Risk Assessment",
+    "PR.AA": "Identity Management, Authentication, and Access Control",
+    "PR.AT": "Awareness and Training",
+    "PR.DS": "Data Security",
+    "PR.IR": "Technology Infrastructure Resilience",
+    "PR.PS": "Platform Security",
+    "DE.AE": "Adverse Event Analysis",
+    "DE.CM": "Continuous Monitoring",
+    "RS.AN": "Incident Analysis",
+    "RS.CO": "Incident Response Reporting and Communication",
+    "RS.MA": "Incident Management",
+    "RS.MI": "Incident Mitigation",
+    "RC.CO": "Incident Recovery Communication",
+    "RC.RP": "Incident Recovery Plan Execution"
+  },
+  "subcategorias": [
+    {
+      "id": "DE.AE-02",
+      "titulo": "Potentially adverse events are analyzed to better understand associated activities",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.AE-03",
+      "titulo": "Information is correlated from multiple sources",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.AE-04",
+      "titulo": "The estimated impact and scope of adverse events are understood",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.AE-06",
+      "titulo": "Information on adverse events is provided to authorized staff and tools",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.AE-07",
+      "titulo": "Cyber threat intelligence and other contextual information are integrated into the analysis",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.AE-08",
+      "titulo": "Incidents are declared when adverse events meet the defined incident criteria",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.AE",
+      "categoria_titulo": "Adverse Event Analysis"
+    },
+    {
+      "id": "DE.CM-01",
+      "titulo": "Networks and network services are monitored to find potentially adverse events",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.CM",
+      "categoria_titulo": "Continuous Monitoring"
+    },
+    {
+      "id": "DE.CM-02",
+      "titulo": "The physical environment is monitored to find potentially adverse events",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.CM",
+      "categoria_titulo": "Continuous Monitoring"
+    },
+    {
+      "id": "DE.CM-03",
+      "titulo": "Personnel activity and technology usage are monitored to find potentially adverse events",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.CM",
+      "categoria_titulo": "Continuous Monitoring"
+    },
+    {
+      "id": "DE.CM-06",
+      "titulo": "External service provider activities and services are monitored to find potentially adverse events",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.CM",
+      "categoria_titulo": "Continuous Monitoring"
+    },
+    {
+      "id": "DE.CM-09",
+      "titulo": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+      "funcion": "DE",
+      "funcion_titulo": "Detect",
+      "categoria": "DE.CM",
+      "categoria_titulo": "Continuous Monitoring"
+    },
+    {
+      "id": "GV.OC-01",
+      "titulo": "The organizational mission is understood and informs cybersecurity risk management",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OC",
+      "categoria_titulo": "Organizational Context"
+    },
+    {
+      "id": "GV.OC-02",
+      "titulo": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OC",
+      "categoria_titulo": "Organizational Context"
+    },
+    {
+      "id": "GV.OC-03",
+      "titulo": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OC",
+      "categoria_titulo": "Organizational Context"
+    },
+    {
+      "id": "GV.OC-04",
+      "titulo": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OC",
+      "categoria_titulo": "Organizational Context"
+    },
+    {
+      "id": "GV.OC-05",
+      "titulo": "Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OC",
+      "categoria_titulo": "Organizational Context"
+    },
+    {
+      "id": "GV.OV-01",
+      "titulo": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OV",
+      "categoria_titulo": "Oversight"
+    },
+    {
+      "id": "GV.OV-02",
+      "titulo": "The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OV",
+      "categoria_titulo": "Oversight"
+    },
+    {
+      "id": "GV.OV-03",
+      "titulo": "Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.OV",
+      "categoria_titulo": "Oversight"
+    },
+    {
+      "id": "GV.PO-01",
+      "titulo": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.PO",
+      "categoria_titulo": "Policy"
+    },
+    {
+      "id": "GV.PO-02",
+      "titulo": "Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.PO",
+      "categoria_titulo": "Policy"
+    },
+    {
+      "id": "GV.RM-01",
+      "titulo": "Risk management objectives are established and agreed to by organizational stakeholders",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-02",
+      "titulo": "Risk appetite and risk tolerance statements are established, communicated, and maintained",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-03",
+      "titulo": "Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-04",
+      "titulo": "Strategic direction that describes appropriate risk response options is established and communicated",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-05",
+      "titulo": "Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-06",
+      "titulo": "A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RM-07",
+      "titulo": "Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RM",
+      "categoria_titulo": "Risk Management Strategy"
+    },
+    {
+      "id": "GV.RR-01",
+      "titulo": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RR",
+      "categoria_titulo": "Roles, Responsibilities, and Authorities"
+    },
+    {
+      "id": "GV.RR-02",
+      "titulo": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RR",
+      "categoria_titulo": "Roles, Responsibilities, and Authorities"
+    },
+    {
+      "id": "GV.RR-03",
+      "titulo": "Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RR",
+      "categoria_titulo": "Roles, Responsibilities, and Authorities"
+    },
+    {
+      "id": "GV.RR-04",
+      "titulo": "Cybersecurity is included in human resources practices",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.RR",
+      "categoria_titulo": "Roles, Responsibilities, and Authorities"
+    },
+    {
+      "id": "GV.SC-01",
+      "titulo": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-02",
+      "titulo": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-03",
+      "titulo": "Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-04",
+      "titulo": "Suppliers are known and prioritized by criticality",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-05",
+      "titulo": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-06",
+      "titulo": "Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-07",
+      "titulo": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-08",
+      "titulo": "Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-09",
+      "titulo": "Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "GV.SC-10",
+      "titulo": "Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+      "funcion": "GV",
+      "funcion_titulo": "Govern",
+      "categoria": "GV.SC",
+      "categoria_titulo": "Cybersecurity Supply Chain Risk Management"
+    },
+    {
+      "id": "ID.AM-01",
+      "titulo": "Inventories of hardware managed by the organization are maintained",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-02",
+      "titulo": "Inventories of software, services, and systems managed by the organization are maintained",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-03",
+      "titulo": "Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-04",
+      "titulo": "Inventories of services provided by suppliers are maintained",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-05",
+      "titulo": "Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-07",
+      "titulo": "Inventories of data and corresponding metadata for designated data types are maintained",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.AM-08",
+      "titulo": "Systems, hardware, software, services, and data are managed throughout their life cycles",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.AM",
+      "categoria_titulo": "Asset Management"
+    },
+    {
+      "id": "ID.IM-01",
+      "titulo": "Improvements are identified from evaluations",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.IM",
+      "categoria_titulo": "Improvement"
+    },
+    {
+      "id": "ID.IM-02",
+      "titulo": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.IM",
+      "categoria_titulo": "Improvement"
+    },
+    {
+      "id": "ID.IM-03",
+      "titulo": "Improvements are identified from execution of operational processes, procedures, and activities",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.IM",
+      "categoria_titulo": "Improvement"
+    },
+    {
+      "id": "ID.IM-04",
+      "titulo": "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.IM",
+      "categoria_titulo": "Improvement"
+    },
+    {
+      "id": "ID.RA-01",
+      "titulo": "Vulnerabilities in assets are identified, validated, and recorded",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-02",
+      "titulo": "Cyber threat intelligence is received from information sharing forums and sources",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-03",
+      "titulo": "Internal and external threats to the organization are identified and recorded",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-04",
+      "titulo": "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-05",
+      "titulo": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-06",
+      "titulo": "Risk responses are chosen, prioritized, planned, tracked, and communicated",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-07",
+      "titulo": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-08",
+      "titulo": "Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-09",
+      "titulo": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "ID.RA-10",
+      "titulo": "Critical suppliers are assessed prior to acquisition",
+      "funcion": "ID",
+      "funcion_titulo": "Identify",
+      "categoria": "ID.RA",
+      "categoria_titulo": "Risk Assessment"
+    },
+    {
+      "id": "PR.AA-01",
+      "titulo": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AA-02",
+      "titulo": "Identities are proofed and bound to credentials based on the context of interactions",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AA-03",
+      "titulo": "Users, services, and hardware are authenticated",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AA-04",
+      "titulo": "Identity assertions are protected, conveyed, and verified",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AA-05",
+      "titulo": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AA-06",
+      "titulo": "Physical access to assets is managed, monitored, and enforced commensurate with risk",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AA",
+      "categoria_titulo": "Identity Management, Authentication, and Access Control"
+    },
+    {
+      "id": "PR.AT-01",
+      "titulo": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AT",
+      "categoria_titulo": "Awareness and Training"
+    },
+    {
+      "id": "PR.AT-02",
+      "titulo": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.AT",
+      "categoria_titulo": "Awareness and Training"
+    },
+    {
+      "id": "PR.DS-01",
+      "titulo": "The confidentiality, integrity, and availability of data-at-rest are protected",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.DS",
+      "categoria_titulo": "Data Security"
+    },
+    {
+      "id": "PR.DS-02",
+      "titulo": "The confidentiality, integrity, and availability of data-in-transit are protected",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.DS",
+      "categoria_titulo": "Data Security"
+    },
+    {
+      "id": "PR.DS-10",
+      "titulo": "The confidentiality, integrity, and availability of data-in-use are protected",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.DS",
+      "categoria_titulo": "Data Security"
+    },
+    {
+      "id": "PR.DS-11",
+      "titulo": "Backups of data are created, protected, maintained, and tested",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.DS",
+      "categoria_titulo": "Data Security"
+    },
+    {
+      "id": "PR.IR-01",
+      "titulo": "Networks and environments are protected from unauthorized logical access and usage",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.IR",
+      "categoria_titulo": "Technology Infrastructure Resilience"
+    },
+    {
+      "id": "PR.IR-02",
+      "titulo": "The organization's technology assets are protected from environmental threats",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.IR",
+      "categoria_titulo": "Technology Infrastructure Resilience"
+    },
+    {
+      "id": "PR.IR-03",
+      "titulo": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.IR",
+      "categoria_titulo": "Technology Infrastructure Resilience"
+    },
+    {
+      "id": "PR.IR-04",
+      "titulo": "Adequate resource capacity to ensure availability is maintained",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.IR",
+      "categoria_titulo": "Technology Infrastructure Resilience"
+    },
+    {
+      "id": "PR.PS-01",
+      "titulo": "Configuration management practices are established and applied",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "PR.PS-02",
+      "titulo": "Software is maintained, replaced, and removed commensurate with risk",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "PR.PS-03",
+      "titulo": "Hardware is maintained, replaced, and removed commensurate with risk",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "PR.PS-04",
+      "titulo": "Log records are generated and made available for continuous monitoring",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "PR.PS-05",
+      "titulo": "Installation and execution of unauthorized software are prevented",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "PR.PS-06",
+      "titulo": "Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+      "funcion": "PR",
+      "funcion_titulo": "Protect",
+      "categoria": "PR.PS",
+      "categoria_titulo": "Platform Security"
+    },
+    {
+      "id": "RC.CO-03",
+      "titulo": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.CO",
+      "categoria_titulo": "Incident Recovery Communication"
+    },
+    {
+      "id": "RC.CO-04",
+      "titulo": "Public updates on incident recovery are shared using approved methods and messaging",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.CO",
+      "categoria_titulo": "Incident Recovery Communication"
+    },
+    {
+      "id": "RC.RP-01",
+      "titulo": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RC.RP-02",
+      "titulo": "Recovery actions are selected, scoped, prioritized, and performed",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RC.RP-03",
+      "titulo": "The integrity of backups and other restoration assets is verified before using them for restoration",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RC.RP-04",
+      "titulo": "Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RC.RP-05",
+      "titulo": "The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RC.RP-06",
+      "titulo": "The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+      "funcion": "RC",
+      "funcion_titulo": "Recover",
+      "categoria": "RC.RP",
+      "categoria_titulo": "Incident Recovery Plan Execution"
+    },
+    {
+      "id": "RS.AN-03",
+      "titulo": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.AN",
+      "categoria_titulo": "Incident Analysis"
+    },
+    {
+      "id": "RS.AN-06",
+      "titulo": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.AN",
+      "categoria_titulo": "Incident Analysis"
+    },
+    {
+      "id": "RS.AN-07",
+      "titulo": "Incident data and metadata are collected, and their integrity and provenance are preserved",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.AN",
+      "categoria_titulo": "Incident Analysis"
+    },
+    {
+      "id": "RS.AN-08",
+      "titulo": "An incident's magnitude is estimated and validated",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.AN",
+      "categoria_titulo": "Incident Analysis"
+    },
+    {
+      "id": "RS.CO-02",
+      "titulo": "Internal and external stakeholders are notified of incidents",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.CO",
+      "categoria_titulo": "Incident Response Reporting and Communication"
+    },
+    {
+      "id": "RS.CO-03",
+      "titulo": "Information is shared with designated internal and external stakeholders",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.CO",
+      "categoria_titulo": "Incident Response Reporting and Communication"
+    },
+    {
+      "id": "RS.MA-01",
+      "titulo": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MA",
+      "categoria_titulo": "Incident Management"
+    },
+    {
+      "id": "RS.MA-02",
+      "titulo": "Incident reports are triaged and validated",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MA",
+      "categoria_titulo": "Incident Management"
+    },
+    {
+      "id": "RS.MA-03",
+      "titulo": "Incidents are categorized and prioritized",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MA",
+      "categoria_titulo": "Incident Management"
+    },
+    {
+      "id": "RS.MA-04",
+      "titulo": "Incidents are escalated or elevated as needed",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MA",
+      "categoria_titulo": "Incident Management"
+    },
+    {
+      "id": "RS.MA-05",
+      "titulo": "The criteria for initiating incident recovery are applied",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MA",
+      "categoria_titulo": "Incident Management"
+    },
+    {
+      "id": "RS.MI-01",
+      "titulo": "Incidents are contained",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MI",
+      "categoria_titulo": "Incident Mitigation"
+    },
+    {
+      "id": "RS.MI-02",
+      "titulo": "Incidents are eradicated",
+      "funcion": "RS",
+      "funcion_titulo": "Respond",
+      "categoria": "RS.MI",
+      "categoria_titulo": "Incident Mitigation"
+    }
+  ]
+}

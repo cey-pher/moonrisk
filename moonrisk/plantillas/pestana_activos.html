@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block titulo %}Activos — {{ evaluacion['empresa'] }}{% endblock %}
+
+{% block contenido %}
+{% include "_pestanas.html" %}
+
+<div class="tarjeta">
+  <h3 style="margin-top:0">Agregar activo</h3>
+  <form method="post" action="{{ url_for('activos.nuevo_activo', evaluacion_id=evaluacion['id']) }}" class="fila">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required maxlength="200">
+    </div>
+    <div>
+      <label for="tipo">Tipo</label>
+      <select id="tipo" name="tipo" required>
+        {% for clave, etiqueta in tipos %}<option value="{{ clave }}">{{ etiqueta }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="descripcion">Descripción (opcional)</label>
+      <input type="text" id="descripcion" name="descripcion" maxlength="500">
+    </div>
+    <div class="angosto"><button class="principal">Agregar</button></div>
+  </form>
+
+  <h3>Importar desde CSV</h3>
+  <form method="post" action="{{ url_for('activos.importar', evaluacion_id=evaluacion['id']) }}"
+        enctype="multipart/form-data" class="fila">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div>
+      <label for="clase">Qué se importa</label>
+      <select id="clase" name="clase">
+        <option value="activos">Activos (columnas: nombre, tipo, descripcion)</option>
+        <option value="hallazgos">Hallazgos (columnas: activo, descripcion, fuente, referencia, herramienta)</option>
+      </select>
+    </div>
+    <div>
+      <label for="archivo">Archivo .csv</label>
+      <input type="file" id="archivo" name="archivo" accept=".csv" required>
+    </div>
+    <div class="angosto"><button>Importar</button></div>
+  </form>
+  <p class="nota" style="margin-top:12px">
+    El archivo se valida completo antes de guardar: tamaño máximo 1 MiB, encabezados obligatorios,
+    tipos y fuentes dentro de las listas cerradas, y 500 filas como máximo.
+  </p>
+</div>
+
+<h2>Activos ({{ activos|length }})</h2>
+<div class="tarjeta" style="padding:0; overflow:hidden">
+  <table>
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Descripción</th><th class="centro">Hallazgos</th><th></th></tr></thead>
+    <tbody>
+      {% for a in activos %}
+      <tr>
+        <td>{{ a['nombre'] }}</td>
+        <td><span class="etiqueta">{{ a['tipo'].replace('_', ' ') }}</span></td>
+        <td>{{ a['descripcion'] or '—' }}</td>
+        <td class="centro">{{ a['n_hallazgos'] }}</td>
+        <td>
+          <form method="post" action="{{ url_for('activos.eliminar_activo', activo_id=a['id']) }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <button class="chico">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="vacio">Sin activos cargados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Hallazgos ({{ hallazgos|length }})</h2>
+{% if activos %}
+<div class="tarjeta">
+  <form method="post" action="{{ url_for('activos.nuevo_hallazgo', evaluacion_id=evaluacion['id']) }}" class="fila">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div>
+      <label for="activo_id">Activo</label>
+      <select id="activo_id" name="activo_id" required>
+        {% for a in activos %}<option value="{{ a['id'] }}">{{ a['nombre'] }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="hdesc">Descripción</label>
+      <input type="text" id="hdesc" name="descripcion" required maxlength="500">
+    </div>
+    <div>
+      <label for="referencia">Referencia (CVE)</label>
+      <input type="text" id="referencia" name="referencia" maxlength="120">
+    </div>
+    <div>
+      <label for="fuente">Fuente</label>
+      <select id="fuente" name="fuente" required>
+        {% for clave, etiqueta in fuentes %}<option value="{{ clave }}">{{ etiqueta }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="herramienta">Herramienta</label>
+      <input type="text" id="herramienta" name="herramienta" maxlength="120">
+    </div>
+    <div class="angosto"><button class="principal">Agregar</button></div>
+  </form>
+</div>
+{% endif %}
+
+<div class="tarjeta" style="padding:0; overflow:hidden">
+  <table>
+    <thead><tr><th>Activo</th><th>Descripción</th><th>Referencia</th><th>Fuente</th><th>Herramienta</th><th></th></tr></thead>
+    <tbody>
+      {% for h in hallazgos %}
+      <tr>
+        <td>{{ h['activo'] }}</td>
+        <td>{{ h['descripcion'] }}</td>
+        <td>{{ h['referencia'] or '—' }}</td>
+        <td><span class="etiqueta">{{ h['fuente'].replace('_', ' ') }}</span></td>
+        <td>{{ h['herramienta'] or '—' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('activos.eliminar_hallazgo', hallazgo_id=h['id']) }}">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="evaluacion_id" value="{{ evaluacion['id'] }}">
+            <button class="chico">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="vacio">Sin hallazgos cargados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="nota">
+  La fuente del hallazgo se muestra al revisor como evidencia: no modifica la probabilidad
+  ni se envía al modelo de lenguaje.
+</p>
+{% endblock %}

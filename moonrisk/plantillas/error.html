@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Error {{ codigo }} — Moonrisk{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta" style="max-width:520px; margin-top:40px">
+  <h1>Error {{ codigo }}</h1>
+  <p class="sub">{{ mensaje }}</p>
+  <a class="boton" href="{{ url_for('evaluaciones.listar') }}">Volver a evaluaciones</a>
+</div>
+{% endblock %}

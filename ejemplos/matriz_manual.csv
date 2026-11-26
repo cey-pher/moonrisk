@@ -1,0 +1,18 @@
+activo,amenaza,probabilidad,impacto,hallazgo
+srv-web-01.tecnopan.com.pa,"Un atacante explota el recorrido de rutas (CVE-2021-41773) para leer archivos del servidor y, si mod_cgi está habilitado, ejecutar código remoto",5,5,1
+srv-web-01.tecnopan.com.pa,"Un atacante en posición de intermediario suplanta el sitio o intercepta tráfico, aprovechando que los usuarios se habitúan a ignorar la alerta del certificado vencido",3,3,2
+srv-bd-01,Un atacante o equipo comprometido en la red interna se conecta a MySQL e intercepta credenciales y datos sin cifrar,3,4,3
+srv-bd-01,Un atacante obtiene la contraseña de root por fuerza bruta o diccionario y toma control total de la base de datos,3,5,4
+app-facturacion,"Un atacante accede a app-facturacion mediante fuerza bruta, password spraying o credential stuffing",4,4,5
+app-facturacion,Quien obtenga la base de usuarios recupera las contraseñas rápidamente a partir de los hashes MD5 sin sal y las reutiliza,2,4,6
+pc-contabilidad-03,Un malware o atacante explota vulnerabilidades sin parchear y compromete la estación de contabilidad,4,4,7
+pc-contabilidad-03,"Un malware ejecutado por el usuario obtiene privilegios de administrador, desactiva defensas, roba credenciales y persiste en el equipo",4,3,8
+firewall-perimetral,"Un atacante accede por RDP desde internet mediante fuerza bruta, credenciales robadas o un exploit, y entra a la red interna (posible ransomware)",5,5,9
+correo-m365,Un atacante toma una cuenta administrativa mediante phishing o contraseñas reutilizadas y comete fraude (BEC) o roba información,5,4,10
+nas-respaldos,"Una persona o malware en la red accede anónimamente a los respaldos y roba los datos; si tiene permiso de escritura, los altera, cifra o elimina",4,5,11
+nas-respaldos,"Ante una falla o ransomware, los respaldos no se pueden restaurar o la recuperación tarda demasiado y se detiene la operación",3,5,12
+vpn-acceso-remoto,Un atacante explota vulnerabilidades del concentrador VPN sin parchear y obtiene acceso remoto a la red interna,4,5,13
+srv-archivos-01,"Un atacante con acceso interno abusa de SMBv1 (p. ej., EternalBlue en sistemas sin parche o ataques de retransmisión) para moverse lateralmente y propagar ransomware",3,4,14
+app-inventario,"Un usuario altera o borra registros de inventario sin que se pueda identificar al responsable (fraude, errores sin trazabilidad)",3,3,15
+firewall-perimetral,"Tras comprometer un equipo expuesto, un atacante se mueve lateralmente hacia la base de datos, los archivos y los respaldos",3,5,
+pc-contabilidad-03,"Si no tiene ESU, el equipo deja de recibir correcciones de seguridad y acumula vulnerabilidades explotables",3,4,

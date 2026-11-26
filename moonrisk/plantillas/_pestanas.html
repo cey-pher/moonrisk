@@ -1,0 +1,18 @@
+<h1>{{ evaluacion['empresa'] }}</h1>
+<p class="sub">
+  {{ evaluacion['sector'] or 'Sin sector indicado' }} ·
+  creada por {{ evaluacion['creador'] }} el {{ evaluacion['fecha'][:10] }} ·
+  <span class="etiqueta">{{ evaluacion['estado'] }}</span> ·
+  <a href="{{ url_for('evaluaciones.listar') }}">Volver a evaluaciones</a>
+</p>
+
+<nav class="pestanas">
+  <a href="{{ url_for('evaluaciones.activos', evaluacion_id=evaluacion['id']) }}"
+     class="{{ 'activa' if pestana == 'activos' }}">Activos y hallazgos</a>
+  <a href="{{ url_for('evaluaciones.anonimizacion_vista', evaluacion_id=evaluacion['id']) }}"
+     class="{{ 'activa' if pestana == 'anonimizacion' }}">Anonimización</a>
+  <a href="{{ url_for('evaluaciones.riesgos', evaluacion_id=evaluacion['id']) }}"
+     class="{{ 'activa' if pestana == 'riesgos' }}">Riesgos</a>
+  <a href="{{ url_for('informe.vista', evaluacion_id=evaluacion['id']) }}"
+     class="{{ 'activa' if pestana == 'informe' }}">Informe</a>
+</nav>

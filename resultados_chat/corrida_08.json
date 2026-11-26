@@ -1,0 +1,183 @@
+{
+  "riesgos": [
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante externo explota el recorrido de rutas de Apache para leer archivos del servidor y, si la configuración lo permite, ejecutar código.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "justificacion": "El hallazgo 1 indica Apache 2.4.49 con CVE-2021-41773 en un servidor web público; es una vulnerabilidad conocida y explotada activamente. La explotación depende de la configuración de acceso a directorios, y la ejecución de código requiere además CGI habilitado, algo que los hallazgos no confirman. El impacto es alto porque podría exponer archivos, alterar el sitio corporativo o servir de punto de entrada.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        1
+      ]
+    },
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante suplanta el sitio o intercepta el tráfico aprovechando que los usuarios se habitúan a aceptar las advertencias del certificado vencido.",
+      "probabilidad": 2,
+      "impacto": 3,
+      "justificacion": "El hallazgo 2 señala un certificado vencido hace cuatro meses. El vencimiento no elimina por sí solo el cifrado, y la interceptación requiere una posición en la red y que el usuario ignore la advertencia, por lo que la probabilidad es baja. El impacto es medio por la posible exposición de datos en tránsito y la pérdida de confianza en el sitio.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        2
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante con presencia en la red interna intercepta las comunicaciones con la base de datos y obtiene credenciales o datos de clientes.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "El hallazgo 3 indica conexiones sin cifrado. Se requiere acceso previo a la red interna y capacidad de observar el tráfico, lo que sitúa la probabilidad en un nivel medio. El impacto es alto porque la información afectada incluye datos de clientes.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante o un equipo interno comprometido, por ejemplo mediante phishing, adivina la contraseña de root desde la red interna y toma el control de la base de datos.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El hallazgo 3 permite intentar la conexión desde cualquier origen interno y el hallazgo 4 indica una contraseña de solo ocho caracteres para root. No se conoce su complejidad, si root admite conexiones remotas ni si hay bloqueo de intentos. El impacto es máximo porque una cuenta root comprometida permite leer, modificar o borrar los datos de clientes.",
+      "control": "PR.AA-01",
+      "hallazgos": [
+        3,
+        4
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante externo obtiene acceso a cuentas de facturación mediante fuerza bruta o prueba automatizada de credenciales filtradas o robadas por phishing.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "La aplicación es accesible desde internet y el hallazgo 5 indica que no limita los intentos de inicio de sesión, lo que facilita ataques automatizados. El impacto es alto porque el acceso indebido puede exponer o alterar información de facturación.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        5
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante que obtenga la base de contraseñas recupera rápidamente las claves y las usa para acceder a la aplicación o a otros servicios donde se reutilicen.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "El hallazgo 6 indica MD5 sin sal, que permite descifrar por fuerza bruta o tablas precalculadas buena parte de las contraseñas a bajo costo. La probabilidad es media porque primero se debe obtener el almacén de credenciales. El impacto es alto por el posible compromiso de múltiples cuentas.",
+      "control": "PR.DS-01",
+      "hallazgos": [
+        6
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "Un código malicioso introducido mediante phishing o navegación explota fallos sin parchear y usa los privilegios de administrador para tomar el control de la estación de contabilidad.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "El hallazgo 7 indica siete meses sin actualizaciones y el hallazgo 8 que el usuario local es administrador, lo que facilita la infección y amplía su alcance, incluida la posibilidad de desactivar protecciones o robar credenciales. El impacto es alto por la sensibilidad esperable de la información y las operaciones del área contable.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        7,
+        8
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "El usuario instala, por engaño o descuido, software no autorizado o malicioso con privilegios de administrador.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "El hallazgo 8 otorga permisos de administrador local, que permiten instalar software y cambiar la configuración de seguridad. La probabilidad es media porque requiere una acción del usuario o el uso indebido de su sesión. El impacto es alto porque puede comprometer la información y las credenciales usadas en contabilidad.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        8
+      ]
+    },
+    {
+      "activo_id": 5,
+      "amenaza": "Un atacante externo accede por RDP al equipo expuesto mediante fuerza bruta, credenciales robadas o explotación del servicio y desde allí despliega ransomware o se mueve por la red.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "El hallazgo 9 confirma una regla que permite RDP desde internet hacia IP_002, un servicio que es objetivo frecuente de ataques automatizados. No se informa de restricciones de origen ni de controles adicionales. El impacto es máximo porque un acceso exitoso daría control interactivo de un equipo y un posible punto de entrada a la red interna.",
+      "control": "PR.IR-01",
+      "hallazgos": [
+        9
+      ]
+    },
+    {
+      "activo_id": 6,
+      "amenaza": "Un atacante obtiene mediante phishing o reutilización de contraseñas el acceso a cuentas administrativas de correo para robar información o cometer fraude por suplantación.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "El hallazgo 10 indica que las cuentas del personal administrativo no tienen segundo factor, por lo que una contraseña robada podría bastar para entrar, salvo que existan otras restricciones no informadas. El impacto es alto por la posible exposición de correos y el envío de solicitudes fraudulentas desde cuentas legítimas.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        10
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un atacante o usuario no autorizado con acceso a la red lee o copia los respaldos a través del recurso compartido anónimo.",
+      "probabilidad": 4,
+      "impacto": 5,
+      "justificacion": "El hallazgo 11 indica acceso anónimo y respaldos sin cifrar, por lo que quien alcance el recurso podría leer su contenido sin credenciales. No se indica que esté expuesto a internet. El impacto es máximo porque los respaldos diarios pueden concentrar información sensible de la empresa.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un ransomware o un usuario no autorizado cifra, altera o elimina los respaldos y la empresa pierde la capacidad de recuperar su información.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El acceso anónimo del hallazgo 11 expone el recurso a manipulación si concede escritura, permiso que no está especificado. El hallazgo 12 indica que no se ha probado una restauración en doce meses, por lo que tampoco se ha verificado recientemente la capacidad de recuperación. El impacto es máximo por la posible pérdida de datos y la interrupción prolongada.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        11,
+        12
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Una restauración falla tras un incidente porque los respaldos están incompletos o dañados o porque el procedimiento de recuperación no funciona.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El hallazgo 12 indica que no se ha probado una restauración en los últimos doce meses, por lo que posibles fallos podrían pasar inadvertidos hasta una emergencia. Esto no demuestra que los respaldos estén dañados. El impacto es máximo si no se logra recuperar la información crítica.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        12
+      ]
+    },
+    {
+      "activo_id": 8,
+      "amenaza": "Un atacante externo explota la vulnerabilidad del concentrador VPN para ejecutar código sin autenticarse y entrar en la red interna.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "El hallazgo 13 reporta firmware sin actualizar desde 2024 y asocia CVE-2024-21762, una vulnerabilidad de ejecución remota de código explotada activamente. Conviene confirmar la versión instalada y si la función afectada está habilitada. El impacto es máximo porque el concentrador es una puerta de acceso a la red de la empresa.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        13
+      ]
+    },
+    {
+      "activo_id": 9,
+      "amenaza": "Un atacante o código malicioso presente en la red interna aprovecha las debilidades de SMBv1 para comprometer el servidor de archivos y propagarse o cifrar información.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El hallazgo 14 indica que SMBv1, un protocolo obsoleto y con debilidades conocidas, está habilitado. No se informa el nivel de parches ni exposición a internet, y se asume que el atacante necesita acceso interno. El impacto es máximo por la posible exposición o indisponibilidad de los archivos compartidos del personal.",
+      "control": "PR.PS-01",
+      "hallazgos": [
+        14
+      ]
+    },
+    {
+      "activo_id": 10,
+      "amenaza": "Un usuario interno o una cuenta comprometida altera o elimina registros de inventario sin que sea posible atribuir la acción.",
+      "probabilidad": 3,
+      "impacto": 3,
+      "justificacion": "El hallazgo 15 indica que no se registra quién modifica los datos, lo que dificulta detectar, investigar y atribuir cambios indebidos o errores. La probabilidad es media porque se requiere acceso a la aplicación. El impacto es medio por la posible pérdida de integridad y trazabilidad del inventario.",
+      "control": "PR.PS-04",
+      "hallazgos": [
+        15
+      ]
+    }
+  ]
+}

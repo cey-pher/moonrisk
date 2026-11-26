@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block titulo %}Riesgos — {{ evaluacion['empresa'] }}{% endblock %}
+
+{% block contenido %}
+{% include "_pestanas.html" %}
+
+<div class="cifras">
+  <div class="cifra"><b>{{ resumen['total'] }}</b><span>riesgos</span></div>
+  {% for nombre, minimo, maximo in NIVELES %}
+    <div class="cifra"><b>{{ resumen['por_nivel'][nombre] }}</b><span>{{ nombre }}</span></div>
+  {% endfor %}
+  <div class="cifra"><b>{{ resumen['por_estado'].get('pendiente', 0) }}</b><span>pendientes</span></div>
+  <div class="cifra"><b>{{ resumen['por_estado'].get('aprobado', 0) }}</b><span>aprobados</span></div>
+</div>
+
+<div class="tarjeta">
+  <div class="fila" style="align-items:center">
+    <div style="flex:1 1 auto">
+      <h3 style="margin:0">Generar con el modelo de lenguaje</h3>
+      <p class="sub" style="margin:4px 0 0">
+        Los datos se anonimizan antes de salir. El modelo propone amenazas, probabilidad, impacto
+        y control; el nivel de riesgo lo calcula el sistema.
+      </p>
+    </div>
+    <div style="flex:0 0 auto">
+      <form method="post" action="{{ url_for('riesgos.generar', evaluacion_id=evaluacion['id']) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="principal" {{ 'disabled' if not activos }}>Generar matriz</button>
+      </form>
+    </div>
+  </div>
+  {% if corridas %}
+  <details style="margin-top:10px">
+    <summary>Corridas registradas ({{ corridas|length }})</summary>
+    <table style="margin-top:8px">
+      <thead><tr><th>Fecha</th><th>Modelo</th><th class="centro">Segundos</th>
+                 <th class="centro">Tokens entrada</th><th class="centro">Tokens salida</th>
+                 <th class="centro">Riesgos</th><th class="centro">Controles rechazados</th></tr></thead>
+      <tbody>
+        {% for c in corridas %}
+        <tr>
+          <td>{{ c['fecha'] }}</td><td>{{ c['modelo'] }}</td>
+          <td class="centro">{{ '%.1f'|format(c['segundos']) }}</td>
+          <td class="centro">{{ c['tokens_entrada'] or '—' }}</td>
+          <td class="centro">{{ c['tokens_salida'] or '—' }}</td>
+          <td class="centro">{{ c['riesgos_generados'] }}</td>
+          <td class="centro">{{ c['controles_rechazados'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+</div>
+
+<h2>Matriz 5×5</h2>
+<div class="tarjeta">
+  <table class="matriz">
+    <tr>
+      <th class="eje" rowspan="7" style="writing-mode:vertical-rl; transform:rotate(180deg)">Probabilidad</th>
+      <th class="eje"></th>
+      <th colspan="5" class="eje">Impacto</th>
+    </tr>
+    {% for fila in celdas %}
+    <tr>
+      <th>{{ fila[0]['p'] }}</th>
+      {% for c in fila %}
+        {% set n = matriz.get((c['p'], c['i']), 0) %}
+        <td class="celda {{ c['nivel'].replace('í','i') }}">
+          {{ n if n else '' }}<span class="r">R={{ c['r'] }}</span>
+        </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+    <tr>
+      <th class="eje"></th>
+      {% for i in range(1, 6) %}<th>{{ i }}</th>{% endfor %}
+    </tr>
+  </table>
+  <div class="leyenda">
+    {% for nombre, minimo, maximo in NIVELES %}
+      <span><i class="nivel {{ nombre.replace('í','i') }}"></i>{{ nombre }} ({{ minimo }} a {{ maximo }})</span>
+    {% endfor %}
+  </div>
+</div>
+
+<h2>Riesgos</h2>
+<div class="tarjeta" style="padding:0; overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Activo</th><th>Amenaza</th><th class="centro">P</th><th class="centro">I</th>
+        <th class="centro">R</th><th>Nivel</th><th>Control NIST CSF 2.0</th>
+        <th>Estado</th>{% if g.usuario['rol'] == 'revisor' %}<th>Revisión</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in riesgos %}
+      <tr>
+        <td>
+          {{ r['activo'] }}
+          {% if r['origen'] == 'manual' %}<br><span class="etiqueta">agregado manualmente</span>{% endif %}
+        </td>
+        <td>
+          {{ r['amenaza'] }}
+          {% if r['justificacion'] %}
+            <details><summary>Justificación</summary><div style="font-size:12.5px">{{ r['justificacion'] }}</div></details>
+          {% endif %}
+          {% if r['motivo_cambio'] %}
+            <div style="font-size:12px; color:var(--texto-2)">Motivo: {{ r['motivo_cambio'] }}</div>
+          {% endif %}
+        </td>
+        <td class="centro">
+          {{ r['probabilidad'] }}
+          {% if r['probabilidad'] != r['probabilidad_propuesta'] %}
+            <span class="r" style="display:block; font-size:10px; color:var(--texto-2)">
+              modelo: {{ r['probabilidad_propuesta'] }}</span>
+          {% endif %}
+        </td>
+        <td class="centro">
+          {{ r['impacto'] }}
+          {% if r['impacto'] != r['impacto_propuesto'] %}
+            <span class="r" style="display:block; font-size:10px; color:var(--texto-2)">
+              modelo: {{ r['impacto_propuesto'] }}</span>
+          {% endif %}
+        </td>
+        <td class="centro"><b>{{ r['nivel_r'] }}</b></td>
+        <td><span class="nivel {{ r['nivel'].replace('í','i') }}">{{ r['nivel'] }}</span></td>
+        <td class="control">
+          {% if r['control'] %}
+            <b>{{ r['control'] }}</b>
+            <span class="titulo">{{ r['control_titulo'] }}</span>
+          {% elif r['control_rechazado'] %}
+            <span class="rechazado">«{{ r['control_rechazado'] }}» no existe en el catálogo</span>
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          <span class="estado {{ r['estado'] }}">{{ r['estado'] }}</span>
+          {% if r['decidido_por'] %}
+            <div style="font-size:11px; color:var(--texto-2)">{{ r['decidido_por'] }}</div>
+          {% endif %}
+        </td>
+        {% if g.usuario['rol'] == 'revisor' %}
+        <td>
+          <div class="acciones">
+            {% for estado, etiqueta in [('aprobado','Aprobar'), ('rechazado','Rechazar'), ('descartado','Descartar')] %}
+            <form method="post" action="{{ url_for('riesgos.decidir', riesgo_id=r['id']) }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="estado" value="{{ estado }}">
+              <button class="chico">{{ etiqueta }}</button>
+            </form>
+            {% endfor %}
+          </div>
+          <details style="margin-top:4px">
+            <summary>Editar</summary>
+            <form method="post" action="{{ url_for('riesgos.ajustar', riesgo_id=r['id']) }}" style="margin-top:6px">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <div class="fila">
+                <div class="angosto">
+                  <label>P</label>
+                  <input type="number" name="probabilidad" min="1" max="5" value="{{ r['probabilidad'] }}" required>
+                </div>
+                <div class="angosto">
+                  <label>I</label>
+                  <input type="number" name="impacto" min="1" max="5" value="{{ r['impacto'] }}" required>
+                </div>
+              </div>
+              <div style="margin-top:6px">
+                <label>Control (identificador del catálogo)</label>
+                <input type="text" name="control" value="{{ r['control'] or '' }}"
+                       placeholder="PR.AA-01" class="buscador-control" autocomplete="off">
+                <div class="resultados-control" hidden></div>
+              </div>
+              <div style="margin-top:6px">
+                <label>Motivo del cambio (opcional)</label>
+                <input type="text" name="motivo" maxlength="500" value="{{ r['motivo_cambio'] or '' }}">
+              </div>
+              <button class="chico principal" style="margin-top:6px">Guardar</button>
+            </form>
+          </details>
+        </td>
+        {% endif %}
+      </tr>
+      {% else %}
+      <tr><td colspan="9" class="vacio">
+        Todavía no hay riesgos. Genere la matriz o agregue uno manualmente.
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if descartados %}
+<details>
+  <summary>Riesgos descartados ({{ descartados|length }})</summary>
+  <div class="tarjeta" style="padding:0; overflow:hidden; margin-top:8px">
+    <table>
+      <thead><tr><th>Activo</th><th>Amenaza</th><th class="centro">R</th><th>Nivel</th>
+                 {% if g.usuario['rol'] == 'revisor' %}<th></th>{% endif %}</tr></thead>
+      <tbody>
+        {% for r in descartados %}
+        <tr>
+          <td>{{ r['activo'] }}</td><td>{{ r['amenaza'] }}</td>
+          <td class="centro">{{ r['nivel_r'] }}</td>
+          <td><span class="nivel {{ r['nivel'].replace('í','i') }}">{{ r['nivel'] }}</span></td>
+          {% if g.usuario['rol'] == 'revisor' %}
+          <td>
+            <form method="post" action="{{ url_for('riesgos.decidir', riesgo_id=r['id']) }}">
+              <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="estado" value="descartado">
+              <button class="chico">Recuperar</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% endif %}
+
+<h2>Agregar un riesgo manualmente</h2>
+<div class="tarjeta">
+  <form method="post" action="{{ url_for('riesgos.manual', evaluacion_id=evaluacion['id']) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="fila">
+      <div>
+        <label for="m_activo">Activo</label>
+        <select id="m_activo" name="activo_id" required>
+          {% for a in activos %}<option value="{{ a['id'] }}">{{ a['nombre'] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div style="flex:2 1 280px">
+        <label for="m_amenaza">Amenaza</label>
+        <input type="text" id="m_amenaza" name="amenaza" required maxlength="300">
+      </div>
+      <div class="angosto">
+        <label for="m_p">P</label>
+        <input type="number" id="m_p" name="probabilidad" min="1" max="5" required>
+      </div>
+      <div class="angosto">
+        <label for="m_i">I</label>
+        <input type="number" id="m_i" name="impacto" min="1" max="5" required>
+      </div>
+    </div>
+    <div class="fila" style="margin-top:10px">
+      <div style="flex:2 1 280px">
+        <label for="m_just">Justificación (opcional)</label>
+        <input type="text" id="m_just" name="justificacion" maxlength="1000">
+      </div>
+      <div>
+        <label for="m_control">Control del catálogo</label>
+        <input type="text" id="m_control" name="control" placeholder="Escriba para buscar"
+               class="buscador-control" autocomplete="off">
+        <div class="resultados-control" hidden></div>
+      </div>
+      <div class="angosto"><button class="principal">Agregar</button></div>
+    </div>
+  </form>
+  <p class="nota" style="margin-top:12px">
+    El riesgo se crea pendiente y con la etiqueta «agregado manualmente». El control se elige del
+    catálogo oficial ({{ total_controles }} subcategorías), sin texto libre, para evitar errores
+    de escritura.
+  </p>
+</div>
+
+<script src="{{ url_for('static', filename='controles.js') }}" defer></script>
+{% endblock %}

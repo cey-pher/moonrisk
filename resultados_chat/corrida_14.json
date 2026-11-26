@@ -1,0 +1,192 @@
+{
+  "riesgos": [
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante externo explota el recorrido de rutas de Apache para leer archivos del servidor y, si la configuración lo permite, ejecutar código.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "justificacion": "El servidor web es público y usa Apache 2.4.49, afectado por CVE-2021-41773, una vulnerabilidad conocida y explotada activamente. El impacto es alto porque puede exponer archivos y comprometer el servidor del sitio corporativo; la ejecución de código depende de una configuración que el hallazgo no detalla.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        1
+      ]
+    },
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante suplanta el sitio corporativo o intercepta el tráfico aprovechando que los usuarios se habitúan a ignorar las advertencias del certificado vencido.",
+      "probabilidad": 2,
+      "impacto": 3,
+      "justificacion": "El certificado venció hace cuatro meses. El vencimiento por sí solo no anula el cifrado y la intercepción requiere una posición en la red, pero aceptar las advertencias facilita el engaño. El impacto es medio por la posible exposición de datos en tránsito, la pérdida de confianza y el rechazo del sitio por los navegadores.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        2
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante que ya accedió a la red interna, por ejemplo tras un phishing, se conecta a MySQL y accede sin autorización a los datos de clientes.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "MySQL acepta conexiones desde cualquier origen interno, de modo que cualquier equipo comprometido puede intentar acceder. Se requiere presencia previa en la red y credenciales válidas o vulnerables. El impacto es máximo por la posible exposición o alteración de los datos de clientes.",
+      "control": "PR.IR-01",
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante en la red interna intercepta las conexiones sin cifrado y obtiene o manipula datos de clientes en tránsito.",
+      "probabilidad": 2,
+      "impacto": 4,
+      "justificacion": "Las conexiones no están cifradas, pero capturar o manipular el tráfico exige una posición adecuada en la red interna. El impacto es alto porque pueden quedar expuestos los datos de clientes que circulen por esas conexiones.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante adivina o descifra la contraseña de la cuenta root y toma el control total de la base de datos.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "La contraseña de root tiene solo ocho caracteres y el servicio es alcanzable desde cualquier origen interno. No se conoce su complejidad ni si existe bloqueo de intentos. El control de la cuenta root permitiría leer, modificar o borrar los datos de clientes.",
+      "control": "PR.AA-01",
+      "hallazgos": [
+        3,
+        4
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante externo toma cuentas de la aplicación de facturación mediante fuerza bruta, rociado de contraseñas o reutilización de credenciales filtradas.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "La aplicación está expuesta a internet y no limita los intentos de inicio de sesión, lo que permite ataques automatizados. El impacto es alto porque una cuenta tomada daría acceso a funciones e información de facturación según sus permisos.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        5
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante que obtiene la base de credenciales recupera rápidamente las contraseñas protegidas con MD5 sin sal y las reutiliza en este u otros servicios.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "MD5 sin sal permite ataques rápidos fuera de línea y con tablas precalculadas. La explotación requiere obtener antes los hashes, algo que ningún hallazgo de la aplicación demuestra por sí solo. El impacto es alto por la posible toma masiva de cuentas.",
+      "control": "PR.DS-01",
+      "hallazgos": [
+        6
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "Un correo de phishing o un sitio malicioso explota vulnerabilidades sin parchear e instala malware en la estación de contabilidad.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "Faltan siete meses de actualizaciones de Windows 10, lo que probablemente deja vulnerabilidades conocidas sin corregir, y el usuario es un vector de entrada. El impacto es alto porque el equipo pertenece a contabilidad y su compromiso puede afectar información y operaciones financieras.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        7
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "Un malware ejecutado por engaño al usuario aprovecha sus permisos de administrador para controlar el equipo, desactivar protecciones y robar credenciales.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "El usuario local es administrador, por lo que el código que ejecute y consiga elevarse puede controlar todo el equipo. Se requiere una ejecución inicial y, según la configuración, aprobar la elevación. El impacto es alto por la función contable del equipo y la posibilidad de persistencia.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        8
+      ]
+    },
+    {
+      "activo_id": 5,
+      "amenaza": "Un atacante externo accede por el RDP expuesto mediante fuerza bruta, credenciales robadas o vulnerabilidades del servicio y lo usa para desplegar ransomware o moverse por la red.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "Una regla del firewall permite RDP desde internet, un servicio que se escanea y ataca de forma constante; no se indica que haya restricciones de origen ni protecciones adicionales. El impacto es máximo porque puede dar acceso interactivo a un equipo interno y servir de punto de entrada a la red.",
+      "control": "PR.IR-01",
+      "hallazgos": [
+        9
+      ]
+    },
+    {
+      "activo_id": 6,
+      "amenaza": "Un atacante toma cuentas de correo administrativas mediante phishing o contraseñas filtradas y comete fraude, suplantación o robo de información.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "justificacion": "Las cuentas administrativas no tienen segundo factor en un servicio accesible desde internet, por lo que una contraseña comprometida puede bastar si no hay otras restricciones de acceso. El impacto es alto por la información de los buzones y el riesgo de fraude por correo.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        10
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un atacante o usuario no autorizado con acceso a la red copia los respaldos a través del recurso anónimo y expone su contenido.",
+      "probabilidad": 4,
+      "impacto": 5,
+      "justificacion": "El recurso permite acceso anónimo y los respaldos no están cifrados, así que quien alcance el recurso con permiso de lectura puede aprovechar su contenido sin credenciales. El impacto es máximo porque los respaldos diarios pueden concentrar información crítica de la empresa.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un ransomware o un intruso en la red cifra, altera o borra los respaldos a través del recurso compartido anónimo.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El acceso anónimo reduce la barrera para llegar a los respaldos, aunque el hallazgo no indica si permite escritura, lo que condiciona este escenario. El impacto es máximo porque perder los respaldos puede impedir la recuperación tras un incidente.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Ante un ransomware, una falla o un borrado, los respaldos resultan incompletos, dañados o imposibles de restaurar en el plazo necesario.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "No se ha probado una restauración en doce meses, por lo que no hay evidencia reciente de que los respaldos sirvan ni de cuánto tardaría la recuperación. El impacto es máximo por la posible pérdida de datos y la interrupción prolongada.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        12
+      ]
+    },
+    {
+      "activo_id": 8,
+      "amenaza": "Un atacante externo explota la vulnerabilidad del concentrador VPN para ejecutar código sin autenticarse y penetrar en la red interna.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "El firmware no se actualiza desde 2024 y se asocia a CVE-2024-21762, una falla de ejecución remota explotada activamente. Debe verificarse la versión instalada y la exposición de la función afectada, porque la fecha no basta para saber si incluye la corrección. El impacto es máximo porque se trata de la puerta de acceso remoto a la red.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        13
+      ]
+    },
+    {
+      "activo_id": 9,
+      "amenaza": "Un atacante o malware presente en la red interna explota debilidades de SMBv1 para comprometer el servidor de archivos y propagarse, por ejemplo con ransomware.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "SMBv1 es un protocolo obsoleto con debilidades conocidas. Se requiere acceso a la red y la explotación de código depende además del nivel de parches, que no se informa. El impacto es máximo porque pueden perderse o exponerse los archivos compartidos del personal y afectarse otros equipos.",
+      "control": "PR.PS-01",
+      "hallazgos": [
+        14
+      ]
+    },
+    {
+      "activo_id": 10,
+      "amenaza": "Un usuario interno o un atacante con una cuenta comprometida altera registros de inventario sin que se pueda atribuir el cambio ni investigarlo adecuadamente.",
+      "probabilidad": 3,
+      "impacto": 3,
+      "justificacion": "La aplicación no registra quién modifica los datos, lo que dificulta detectar y atribuir cambios erróneos o fraudulentos, aunque no permite por sí mismo un acceso no autorizado. El impacto es medio porque afecta la integridad y trazabilidad del inventario.",
+      "control": "PR.PS-04",
+      "hallazgos": [
+        15
+      ]
+    }
+  ]
+}

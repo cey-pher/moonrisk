@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Entrar — Moonrisk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='moonrisk.css') }}">
+</head>
+<body>
+<main class="entrar-pagina">
+  <div class="celda-sup"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2a13 13 0 1 0 13 13A10.5 10.5 0 0 1 15 2z"/></svg></span>Moonrisk</div>
+  <div class="celda-sup der">Moonlit Networks</div>
+
+  <div class="heroe">
+    <h1>Moonrisk</h1>
+    <p>Matriz de riesgos asistida, revisada por una persona.</p>
+  </div>
+  <div class="luna" id="moonBox"><canvas id="moon" aria-label="Luna en semitono; el cursor deja una estela de color"></canvas></div>
+
+  <section class="entrar-form">
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <h2>Entrar</h2>
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <div class="aviso {{ categoria }}">{{ mensaje }}</div>
+        {% endfor %}
+      {% endwith %}
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" autocomplete="username" required autofocus>
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" required>
+      </div>
+      <button class="principal" type="submit">Entrar</button>
+      <p class="nota-pie">Las cuentas las crea el equipo. Esta aplicación no ofrece registro.</p>
+    </form>
+  </section>
+  <section class="entrar-panel">
+    <p>Análisis de riesgos de seguridad de la información para pymes.</p>
+    <p>Moonlit Networks</p>
+    <p class="pie-acceso">© 2026 Raquel Menjívar, Diego Salinas y Johann Sáenz. Todos los derechos reservados.</p>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='moon.js') }}" defer></script>
+</body>
+</html>

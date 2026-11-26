@@ -1,0 +1,16 @@
+activo,descripcion,referencia,fuente,herramienta
+srv-web-01.tecnopan.com.pa,"Apache 2.4.49 con vulnerabilidad de recorrido de rutas; el servidor responde en 192.168.10.20",CVE-2021-41773,escaner_automatico,Nessus
+srv-web-01.tecnopan.com.pa,"Certificado TLS vencido hace cuatro meses",,escaner_automatico,Nessus
+srv-bd-01,"MySQL acepta conexiones desde cualquier origen de la red interna sin cifrado",,revision_manual,
+srv-bd-01,"La cuenta root de la base de datos usa una contraseña de ocho caracteres",,revision_manual,
+app-facturacion,"Formulario de inicio de sesión sin límite de intentos",,escaner_automatico,OWASP ZAP
+app-facturacion,"La aplicación guarda las contraseñas con MD5 sin sal",,revision_manual,
+pc-contabilidad-03,"Windows 10 sin las actualizaciones de los últimos siete meses",,escaner_automatico,Nessus
+pc-contabilidad-03,"El usuario local tiene permisos de administrador",,revision_manual,
+firewall-perimetral,"Regla que permite RDP desde internet hacia 192.168.10.45",,revision_manual,
+correo-m365,"Las cuentas del personal administrativo no tienen segundo factor",,reporte_cliente,
+nas-respaldos,"Los respaldos no se cifran y el recurso compartido permite acceso anónimo",,revision_manual,
+nas-respaldos,"No se ha probado una restauración en los últimos doce meses",,reporte_cliente,
+vpn-acceso-remoto,"Firmware del concentrador VPN sin actualizar desde 2024",CVE-2024-21762,escaner_automatico,Nessus
+srv-archivos-01,"Comparticiones SMBv1 habilitadas",,escaner_automatico,Nmap
+app-inventario,"La aplicación no registra quién modifica los registros",,revision_manual,

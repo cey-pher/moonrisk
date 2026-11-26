@@ -1,0 +1,16 @@
+activo,amenaza,probabilidad,impacto,hallazgo_de_referencia
+srv-web-01.tecnopan.com.pa,,,,Apache 2.4.49 con vulnerabilidad de recorrido de rutas; el servidor responde en 192.168.10.20 [CVE-2021-41773]
+srv-web-01.tecnopan.com.pa,,,,Certificado TLS vencido hace cuatro meses
+srv-bd-01,,,,MySQL acepta conexiones desde cualquier origen de la red interna sin cifrado
+srv-bd-01,,,,La cuenta root de la base de datos usa una contraseña de ocho caracteres
+app-facturacion,,,,Formulario de inicio de sesión sin límite de intentos
+app-facturacion,,,,La aplicación guarda las contraseñas con MD5 sin sal
+pc-contabilidad-03,,,,Windows 10 sin las actualizaciones de los últimos siete meses
+pc-contabilidad-03,,,,El usuario local tiene permisos de administrador
+firewall-perimetral,,,,Regla que permite RDP desde internet hacia 192.168.10.45
+correo-m365,,,,Las cuentas del personal administrativo no tienen segundo factor
+nas-respaldos,,,,Los respaldos no se cifran y el recurso compartido permite acceso anónimo
+nas-respaldos,,,,No se ha probado una restauración en los últimos doce meses
+vpn-acceso-remoto,,,,Firmware del concentrador VPN sin actualizar desde 2024 [CVE-2024-21762]
+srv-archivos-01,,,,Comparticiones SMBv1 habilitadas
+app-inventario,,,,La aplicación no registra quién modifica los registros

@@ -1,0 +1,73 @@
+{# Cuerpo del informe, compartido por la vista previa y el HTML descargable. #}
+<h2 style="margin-top:0">Resumen ejecutivo</h2>
+<p>
+  La evaluación de <strong>{{ evaluacion['empresa'] }}</strong> identificó
+  {{ resumen['total'] }} riesgos sobre los activos cargados. De ellos,
+  {{ resumen['por_nivel']['Alto'] + resumen['por_nivel']['Crítico'] }} se ubican en los niveles
+  Alto o Crítico y concentran la atención inmediata.
+  {{ resumen['por_estado'].get('aprobado', 0) }} riesgos fueron aprobados por un revisor y
+  {{ resumen['por_estado'].get('pendiente', 0) }} siguen pendientes de revisión.
+</p>
+<p class="nota">
+  Este documento es un borrador generado con apoyo de un modelo de lenguaje y revisado por una
+  persona. No certifica el cumplimiento de ISO/IEC 27005 ni de ninguna otra norma.
+</p>
+
+<div class="cifras" style="margin:16px 0">
+  {% for nombre, minimo, maximo in NIVELES %}
+    <div class="cifra"><b>{{ resumen['por_nivel'][nombre] }}</b><span>{{ nombre }}</span></div>
+  {% endfor %}
+</div>
+
+<h2>Matriz 5×5</h2>
+<table class="matriz">
+  {% for fila in celdas %}
+  <tr>
+    <th>{{ fila[0]['p'] }}</th>
+    {% for c in fila %}
+      {% set n = matriz.get((c['p'], c['i']), 0) %}
+      <td class="celda {{ c['nivel'].replace('í','i') }}">{{ n if n else '' }}<span class="r">R={{ c['r'] }}</span></td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  <tr><th></th>{% for i in range(1, 6) %}<th>{{ i }}</th>{% endfor %}</tr>
+</table>
+<p class="sub" style="margin-top:8px">
+  Probabilidad en el eje vertical, impacto en el horizontal. El nivel de riesgo es R = P × I.
+</p>
+
+<h2>Riesgos identificados</h2>
+<table>
+  <thead>
+    <tr><th>Activo</th><th>Amenaza</th><th class="centro">P</th><th class="centro">I</th>
+        <th class="centro">R</th><th>Nivel</th><th>Control NIST CSF 2.0</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    {% for r in riesgos %}
+    <tr>
+      <td>{{ r['activo'] }}</td>
+      <td>{{ r['amenaza'] }}{% if r['justificacion'] %}
+        <div style="font-size:12px; color:var(--texto-2)">{{ r['justificacion'] }}</div>{% endif %}</td>
+      <td class="centro">{{ r['probabilidad'] }}</td>
+      <td class="centro">{{ r['impacto'] }}</td>
+      <td class="centro"><b>{{ r['nivel_r'] }}</b></td>
+      <td><span class="nivel {{ r['nivel'].replace('í','i') }}">{{ r['nivel'] }}</span></td>
+      <td class="control">
+        {% if r['control'] %}<b>{{ r['control'] }}</b><span class="titulo">{{ r['control_titulo'] }}</span>
+        {% else %}—{% endif %}
+      </td>
+      <td><span class="estado {{ r['estado'] }}">{{ r['estado'] }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="vacio">La evaluación no tiene riesgos registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Nota sobre los controles</h2>
+<p>
+  Los controles sugeridos provienen del catálogo oficial de NIST CSF 2.0
+  ({{ total_controles }} subcategorías) cargado en el sistema. Cada identificador se verificó
+  contra ese catálogo antes de guardarse; los que no existen se rechazaron y su riesgo quedó
+  marcado para revisión.
+</p>

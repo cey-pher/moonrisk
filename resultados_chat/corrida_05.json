@@ -1,0 +1,182 @@
+{
+  "riesgos": [
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante externo explota el recorrido de rutas de Apache para leer archivos del servidor y, si la configuración lo permite, ejecutar código.",
+      "probabilidad": 5,
+      "impacto": 4,
+      "justificacion": "El servidor web es público y usa Apache 2.4.49, afectado por CVE-2021-41773, una vulnerabilidad conocida y explotada activamente. El impacto es alto porque puede exponer archivos o comprometer el servidor; la ejecución de código depende de la configuración, que el hallazgo no detalla.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        1
+      ]
+    },
+    {
+      "activo_id": 1,
+      "amenaza": "Un atacante suplanta o intercepta el sitio corporativo aprovechando que los usuarios se habitúan a ignorar las advertencias del certificado vencido.",
+      "probabilidad": 2,
+      "impacto": 3,
+      "justificacion": "El certificado venció hace cuatro meses. Interceptar el tráfico requiere una posición favorable en la red y que el usuario acepte la advertencia. El vencimiento por sí solo no desactiva el cifrado, pero debilita la verificación de identidad y afecta la confianza y el acceso al sitio.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        2
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante con acceso a la red interna intercepta las credenciales o los datos de clientes que viajan sin cifrado hacia MySQL.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "Las conexiones no están cifradas, aunque la interceptación requiere acceso a la red interna y visibilidad del tráfico. El impacto es alto porque la base contiene datos de clientes.",
+      "control": "PR.DS-02",
+      "hallazgos": [
+        3
+      ]
+    },
+    {
+      "activo_id": 2,
+      "amenaza": "Un atacante desde un equipo interno comprometido obtiene la contraseña de root mediante fuerza bruta o reutilización y toma el control de la base de datos.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "MySQL admite conexiones desde cualquier origen interno y root usa una contraseña de solo ocho caracteres. No se conocen su complejidad, si root admite acceso remoto ni si hay bloqueo de intentos. El control total de la base permitiría robar, alterar o borrar los datos de clientes.",
+      "control": "PR.AA-01",
+      "hallazgos": [
+        3,
+        4
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante externo accede a cuentas de facturación mediante fuerza bruta o prueba masiva de credenciales filtradas.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "La aplicación es accesible desde internet y el inicio de sesión no limita los intentos, lo que facilita ataques automatizados. Una cuenta comprometida permitiría consultar o manipular información de facturación según sus permisos.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        5
+      ]
+    },
+    {
+      "activo_id": 3,
+      "amenaza": "Un atacante que obtenga la base de contraseñas recupera las claves originales y las usa para acceder a la aplicación o a otros servicios.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "MD5 sin sal permite descifrar por fuerza bruta o tablas precalculadas muchas contraseñas con rapidez. Se requiere obtener antes los hashes. El impacto es alto por la posible toma masiva de cuentas y la reutilización de claves.",
+      "control": "PR.DS-01",
+      "hallazgos": [
+        6
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "Un malware introducido mediante phishing o descargas maliciosas explota fallos sin parchear o los permisos de administrador para comprometer el equipo de contabilidad.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "El equipo lleva siete meses sin actualizaciones, lo que amplía las vulnerabilidades explotables. Los permisos de administrador local facilitan instalar malware, desactivar protecciones y extraer credenciales. Al ser un equipo de contabilidad, podrían afectarse datos y operaciones financieras.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        7,
+        8
+      ]
+    },
+    {
+      "activo_id": 4,
+      "amenaza": "Un usuario, engañado o por error, ejecuta software no autorizado o cambia la configuración de seguridad usando sus privilegios de administrador.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "El usuario local es administrador, por lo que sus acciones, o el código que ejecute con esos privilegios, pueden modificar el sistema y sus protecciones. Esto puede comprometer información y procesos contables.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        8
+      ]
+    },
+    {
+      "activo_id": 5,
+      "amenaza": "Un atacante externo obtiene acceso a la red interna atacando el servicio RDP expuesto mediante fuerza bruta, credenciales robadas o vulnerabilidades.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "El firewall permite RDP desde internet, un servicio atacado con mucha frecuencia y de forma automatizada. Comprometer el destino podría dar un punto de entrada para movimiento lateral, robo de datos o ransomware.",
+      "control": "PR.IR-01",
+      "hallazgos": [
+        9
+      ]
+    },
+    {
+      "activo_id": 6,
+      "amenaza": "Un atacante usa credenciales obtenidas por phishing, filtraciones o prueba de contraseñas para tomar cuentas de correo administrativas y cometer fraude o robar información.",
+      "probabilidad": 4,
+      "impacto": 4,
+      "justificacion": "Las cuentas del personal administrativo no tienen segundo factor, así que una contraseña comprometida puede bastar para entrar si no hay otras restricciones. El acceso permitiría leer correo, suplantar al personal y propagar phishing.",
+      "control": "PR.AA-03",
+      "hallazgos": [
+        10
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un atacante con acceso a la red usa el acceso anónimo al recurso compartido para copiar los respaldos sin cifrar.",
+      "probabilidad": 4,
+      "impacto": 5,
+      "justificacion": "El recurso no exige identificarse y los respaldos no están cifrados, por lo que quien alcance el recurso y tenga permiso de lectura puede obtener su contenido. Los respaldos diarios pueden concentrar información crítica de la empresa.",
+      "control": "PR.AA-05",
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Un ransomware o un intruso altera, cifra o elimina los respaldos a través del recurso compartido con acceso anónimo.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "El acceso anónimo facilita llegar a los respaldos, aunque el daño requiere permisos de escritura o borrado, que el hallazgo no especifica. Perder las copias podría impedir la recuperación tras un incidente.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        11
+      ]
+    },
+    {
+      "activo_id": 7,
+      "amenaza": "Ante una pérdida de datos, la empresa no logra restaurar los respaldos de forma completa o a tiempo porque su recuperación no se ha comprobado.",
+      "probabilidad": 3,
+      "impacto": 5,
+      "justificacion": "No se ha probado una restauración en doce meses, así que no hay evidencia reciente de que las copias estén íntegras ni de que el procedimiento funcione. Un fallo podría causar pérdida de datos e interrupción prolongada.",
+      "control": "PR.DS-11",
+      "hallazgos": [
+        12
+      ]
+    },
+    {
+      "activo_id": 8,
+      "amenaza": "Un atacante externo explota la vulnerabilidad del concentrador VPN para ejecutar código sin autenticarse y entrar en la red interna.",
+      "probabilidad": 5,
+      "impacto": 5,
+      "justificacion": "El hallazgo asocia el firmware desactualizado con CVE-2024-21762, una vulnerabilidad de ejecución remota sin autenticación explotada activamente. La exposición efectiva depende de la versión y de los servicios habilitados, que deben confirmarse. Comprometer el concentrador afectaría el perímetro y el acceso remoto.",
+      "control": "PR.PS-02",
+      "hallazgos": [
+        13
+      ]
+    },
+    {
+      "activo_id": 9,
+      "amenaza": "Un atacante o un malware presente en la red interna explota debilidades asociadas a SMBv1 para comprometer el servidor de archivos o propagarse.",
+      "probabilidad": 3,
+      "impacto": 4,
+      "justificacion": "SMBv1 es un protocolo obsoleto, sin protecciones modernas y asociado a propagación de malware. La explotación requiere acceso al servicio y las vulnerabilidades concretas dependen del nivel de parches, que no se informa. Podrían verse afectados los archivos compartidos del personal.",
+      "control": "PR.PS-01",
+      "hallazgos": [
+        14
+      ]
+    },
+    {
+      "activo_id": 10,
+      "amenaza": "Una persona con acceso a la aplicación modifica registros de inventario de forma indebida o errónea sin que pueda atribuirse el cambio.",
+      "probabilidad": 3,
+      "impacto": 3,
+      "justificacion": "La aplicación no registra quién modifica los registros, lo que dificulta detectar, investigar y corregir errores o fraudes. El impacto es moderado porque afecta la integridad y la trazabilidad del inventario.",
+      "control": "PR.PS-04",
+      "hallazgos": [
+        15
+      ]
+    }
+  ]
+}

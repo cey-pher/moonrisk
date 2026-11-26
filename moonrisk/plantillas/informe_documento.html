@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Moonrisk — {{ evaluacion['empresa'] }}</title>
+  {# El HTML descargable es autocontenido: lleva la hoja de estilo incrustada
+     para abrirse sin conexión ni archivos aparte. #}
+  <style>{{ estilo|safe }}</style>
+  <style>
+    body { background: var(--fondo); }
+    .contenido { max-width: 900px; padding: 40px 24px 64px; }
+    @media print {
+      body { background: #fff; }
+      .matriz td, .matriz th { width: 48px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+<main class="contenido">
+  <h1>Matriz de riesgos de seguridad de la información</h1>
+  <p class="sub">
+    {{ evaluacion['empresa'] }}{% if evaluacion['sector'] %} · {{ evaluacion['sector'] }}{% endif %} ·
+    generado por {{ generado_por }} el {{ generado_en.strftime('%d/%m/%Y %H:%M') }}
+  </p>
+
+  {% include "_informe_cuerpo.html" %}
+
+  <p class="sub" style="margin-top:40px; font-size:12px">
+    Moonrisk · Moonlit Networks · borrador sujeto a revisión humana
+  </p>
+</main>
+</body>
+</html>

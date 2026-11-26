@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{% block titulo %}Moonrisk{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='moonrisk.css') }}">
+</head>
+<body>
+{% if g.usuario %}
+<header class="barra">
+  <div class="marca"><span class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2a13 13 0 1 0 13 13A10.5 10.5 0 0 1 15 2z"/></svg></span>Moonrisk <span class="sub-marca">Moonlit Networks</span></div>
+  <div class="derecha">
+    <span>{{ g.usuario['nombre'] }}</span>
+    <span class="rol">{{ g.usuario['rol'] }}</span>
+    <form method="post" action="{{ url_for('autenticacion.salir') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="chico">Salir</button>
+    </form>
+  </div>
+</header>
+{% endif %}
+
+<main class="contenido">
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+      <div class="aviso {{ categoria }}">{{ mensaje }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block contenido %}{% endblock %}
+</main>
+<footer class="pie">© 2026 Raquel Menjívar, Diego Salinas y Johann Sáenz. Todos los derechos reservados. Uso comercial no autorizado.</footer>
+</body>
+</html>

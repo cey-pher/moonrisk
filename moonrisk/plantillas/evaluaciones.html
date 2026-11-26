@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}Evaluaciones — Moonrisk{% endblock %}
+
+{% block contenido %}
+<h1>Evaluaciones</h1>
+<p class="sub">Cada evaluación corresponde a una empresa.</p>
+
+<div class="tarjeta">
+  <h3 style="margin-top:0">Nueva evaluación</h3>
+  <form method="post" action="{{ url_for('evaluaciones.nueva') }}" class="fila">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div>
+      <label for="empresa">Empresa evaluada</label>
+      <input type="text" id="empresa" name="empresa" required maxlength="200">
+    </div>
+    <div>
+      <label for="sector">Sector (opcional)</label>
+      <input type="text" id="sector" name="sector" maxlength="120">
+    </div>
+    <div class="angosto"><button class="principal">Crear</button></div>
+  </form>
+</div>
+
+<div class="tarjeta" style="padding:0; overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Empresa</th><th>Sector</th><th class="centro">Activos</th>
+        <th class="centro">Riesgos</th><th class="centro">Pendientes</th>
+        <th>Estado</th><th>Creada por</th><th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in evaluaciones %}
+      <tr>
+        <td><a href="{{ url_for('evaluaciones.activos', evaluacion_id=e['id']) }}">{{ e['empresa'] }}</a></td>
+        <td>{{ e['sector'] or '—' }}</td>
+        <td class="centro">{{ e['n_activos'] }}</td>
+        <td class="centro">{{ e['n_riesgos'] }}</td>
+        <td class="centro">{{ e['n_pendientes'] or '—' }}</td>
+        <td><span class="etiqueta">{{ e['estado'] }}</span></td>
+        <td>{{ e['creador'] }}</td>
+        <td>{{ e['fecha'][:10] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="vacio">Todavía no hay evaluaciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
